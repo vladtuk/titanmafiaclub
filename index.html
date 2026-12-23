@@ -130,12 +130,13 @@ details table th{background:var(--band);color:var(--ink)}
 .lbx{position:absolute;top:10px;right:14px;font-size:34px;line-height:1;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
 @media(max-width:700px){.t10{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
 .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm>.tls{margin-left:10px}
 .pres{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2f5e,#05071c 70%);border:1.5px solid #f0c440;box-shadow:0 0 0 1px rgba(240,196,64,.25),0 1px 3px rgba(0,0,0,.35);flex:none;box-sizing:border-box}
 .pres svg path{fill:url(#ttgold)}
 .pres svg{width:15px;height:15px}
 .nmc{display:inline-flex;align-items:center;gap:8px}
 .tls{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:-6px 0}
-@media(max-width:600px){.nmc{gap:5px}.pres{width:22px;height:22px}.pres svg{width:13px;height:13px}.tls{margin:2px 0 0}.nm{row-gap:4px}}
+@media(max-width:600px){.nmc{gap:5px}.pres{width:22px;height:22px}.pres svg{width:13px;height:13px}.tls{margin:2px 0 0}.nm>.tls{margin-left:0}.nm{row-gap:4px}}
 .tl{display:flex;gap:3px}
 .ti2,.tp10{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:18px;flex:none}
 .ti2{width:18px;border-radius:50%}
@@ -240,7 +241,7 @@ function nickCell(n){const t=titlesOf(n);
 function vClub(){
  const q=curQ(),P=D.club.filter(r=>r[0]).map(r=>({n:r[0],q:r.slice(1,5).map(st)}));
  const cnt=k=>P.filter(p=>p.q[q]==k).length,ord={m:0,r:1,"":2};
- const L=P.slice().sort((a,b)=>ord[a.q[q]]-ord[b.q[q]]||a.n.localeCompare(b.n,"ru"));
+ const rk=n=>{const t=titlesOf(n);return [t.p?0:1,t.a.length+t.b.length]};const L=P.slice().sort((a,b)=>{const x=rk(a.n),y=rk(b.n);return x[0]-y[0]||y[1]-x[1]||a.n.localeCompare(b.n,"ru",{ignorePunctuation:true,sensitivity:"base"})});
  const b=k=>k=="m"?`<span class="bd m">Член клуба</span>`:k=="r"?`<span class="bd r">Резидент</span>`:`<span class="bd o">–</span>`;
  return `<div class="lead"><div><b>${P.length}</b><span>${pl(P.length,"игрок","игрока","игроков")} в клубе</span></div></div>
  <h2>Игроки клуба · 2027</h2>
