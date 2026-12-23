@@ -113,7 +113,9 @@ details table th{background:var(--band);color:var(--ink)}
 @media(max-width:600px){.ros .q{width:auto;padding:8px 2px}.bd{display:flex;width:100%;min-height:30px;font-size:10px;padding:2px 3px;white-space:normal;line-height:1.2;letter-spacing:0}.bd.r{font-size:9.5px}.bd.o{min-height:0}}
 .ev10{background:var(--navy);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:26px}
 .ev10 h2{color:#fff;margin:6px 0 2px;font-size:clamp(26px,5vw,38px)}
-.ev10 .when{font-size:20px;font-weight:700;color:#b9a6ec;margin:0 0 10px}
+.ev10 .big{display:inline-block;background:var(--pur);color:#fff;font-weight:800;font-size:clamp(20px,4vw,26px);border-radius:10px;padding:6px 14px;margin-bottom:10px}
+.ev10 p:last-child{margin-bottom:0;font-size:18px}
+.ev10 .when{font-size:24px;font-weight:700;color:#b9a6ec;margin:0 0 10px}
 .ev10 p{margin:0 0 14px;color:#d8d2f2;max-width:640px}
 .t10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .t10 a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:10px;background:#1a1d45;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
@@ -222,8 +224,7 @@ const V=document.getElementById("view"),H=document.getElementById("h1"),S=docume
 const VIEWS={rating:["TITAN TOUR 2027","Общий рейтинг",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
 const TOP=["EZY BLACK","Стоников","Градиент","Unicef","007","Dying Devil","Просто Толя","БВ","Телепат","MSR"];
 function vTop(){
- return `<section class="ev10"><span class="tag">Финальный турнир</span><h2>TOP-10 TITAN 2026</h2><p class="when">6–7 февраля 2027</p><p>Десять лучших игроков клуба TITAN по итогам 2026 года. Именно они сыграют финальный турнир TOP-10 TITAN 2026.</p>
- <ol class="t10">${TOP.map((n,i)=>`<li><a href="#top10-${i+1}"><i>${i+1}</i>${esc(n)}</a></li>`).join("")}</ol></section>
+ return `<section class="ev10"><span class="big">Финальный турнир</span><p class="when">6–7 февраля 2027</p><p>10 лучших игроков клуба TITAN по итогам 2026 года сыграют 16 игр, чтобы выявить сильнейшего и побороться за секретный приз от президента клуба.</p></section>
  <div class="cards">${TOP.map((n,i)=>`<figure id="top10-${i+1}"><button class="zoom" data-img="top10/${i+1}.jpg" aria-label="Открыть карточку ${esc(n)}"><img src="top10/${i+1}.jpg" alt="${i+1} место — ${esc(n)}" loading="lazy" width="900" height="1195"></button></figure>`).join("")}</div>`;
 }
 const LB=document.createElement("div");LB.className="lb";LB.hidden=true;LB.innerHTML='<button class="lbx" aria-label="Закрыть">×</button><img alt="">';document.body.appendChild(LB);
