@@ -17,7 +17,7 @@ a{color:var(--pur2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ttgold" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".3" stop-color="#ffd84a"/><stop offset=".65" stop-color="#d99e08"/><stop offset="1" stop-color="#f7cf4a"/></linearGradient></defs></svg>
 <style>
 header{background:var(--navy);color:#fff}
 .top{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
@@ -130,8 +130,9 @@ details table th{background:var(--band);color:var(--ink)}
 .lbx{position:absolute;top:10px;right:14px;font-size:34px;line-height:1;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
 @media(max-width:700px){.t10{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
 .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pres{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#05071c;color:#fff;border:1px solid #6f8be0;flex:none;box-sizing:border-box}
-.pres svg{width:14px;height:14px}
+.pres{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2f5e,#05071c 70%);border:1.5px solid #f0c440;box-shadow:0 0 0 1px rgba(240,196,64,.25),0 1px 3px rgba(0,0,0,.35);flex:none;box-sizing:border-box}
+.pres svg path{fill:url(#ttgold)}
+.pres svg{width:15px;height:15px}
 .nmc{display:inline-flex;align-items:center;gap:8px}
 .tls{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:-6px 0}
 @media(max-width:600px){.nmc{gap:5px}.pres{width:22px;height:22px}.pres svg{width:13px;height:13px}.tls{margin:2px 0 0}.nm{row-gap:4px}}
@@ -141,9 +142,11 @@ details table th{background:var(--band);color:var(--ink)}
 .ti2 svg{width:11px;height:11px}
 .tp10{border-radius:999px;padding:2.5px 6px 0;font-size:9.5px;font-weight:700;line-height:1;white-space:nowrap}
 .bs{background:#2a4fb5;color:#fff;border:1px solid #6f8be0}
-.gd{background:#ebc86c;color:#5a3d05;border:1px solid #f7e2a8}
-.sv{background:#dfe2e8;color:#2f3445;border:1px solid #f4f6f9}
-.bz{background:#dca57a;color:#4a2610;border:1px solid #f0cba9}
+.gd,.sv,.bz{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 1px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.25)}
+.gd{background:linear-gradient(150deg,#fff6c4 0%,#ffd84a 28%,#e0a90f 58%,#b57f00 78%,#f5cc45 100%);color:#3d2500;border:1px solid #ffe27a}
+.sv{background:linear-gradient(150deg,#ffffff 0%,#dfe4ec 28%,#a9b1c0 58%,#7f889b 78%,#d3d8e2 100%);color:#1b2130;border:1px solid #f2f5fa}
+.bz{background:linear-gradient(150deg,#ffd9b5 0%,#e8925a 28%,#b8622a 58%,#8a4415 78%,#d9884f 100%);color:#2e1203;border:1px solid #ffc49a}
+.tp10.gd,.tp10.sv,.tp10.bz{text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .soon{text-align:center;padding:60px 0}
 .soon img{width:120px;opacity:.9}
 .soon h2{margin-top:18px}
@@ -166,7 +169,7 @@ const D={
  ],
  cup:[{num:1,name:"TITAN CUP #1",date:"06.01.2027",res:[]}],
  club:[["Градиент", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Сакура", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Арривидерчи", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Казанская", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Адвокат 77", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Астер", "Резидент клуба", "Резидент клуба", "Резидент клуба", "Резидент клуба"], ["_Бемби_", "", "", "", ""], [".ЗагадкА.", "", "", "", ""], ["007", "", "", "", ""], ["Адвокат", "", "", "", ""], ["Амадей", "", "", "", ""], ["Амарена", "", "", "", ""], ["Бабочка", "Резидент клуба", "", "", ""], ["Бант.", "", "", "", ""], ["Баунти", "", "", "", ""], ["БВ", "", "", "", ""], ["Богема", "", "", "", ""], ["Борец", "", "", "", ""], ["Вакси", "", "", "", ""], ["Декарт", "", "", "", ""], ["Еления Холовна", "", "", "", ""], ["Жэ", "", "", "", ""], ["Иван", "", "", "", ""], ["Икигай", "", "", "", ""], ["Иннабель", "", "", "", ""], ["Каватэ", "", "", "", ""], ["Король Лев", "Резидент клуба", "", "", ""], ["Красный Торнадо", "", "", "", ""], ["Лавандa", "", "", "", ""], ["Лила", "", "", "", ""], ["Монтана", "", "", "", ""], ["НАЛАЙТЕ", "", "", "", ""], ["Настасья Филипповна", "", "", "", ""], ["Никлаус", "", "", "", ""], ["Огонёк", "", "", "", ""], ["Один", "", "", "", ""], ["Просто Толя", "", "", "", ""], ["Пятница.", "", "", "", ""], ["Скаво", "", "", "", ""], ["Сладкая", "", "", "", ""], ["Стоников", "", "", "", ""], ["Телепат", "", "", "", ""], ["Терра", "Резидент клуба", "", "", ""], ["Триббиани", "", "", "", ""], ["Ультра", "", "", "", ""], ["Шейх", "", "", "", ""], ["Шпагат", "", "", "", ""], ["Юджин", "", "", "", ""], ["Bonk", "", "", "", ""], ["Dying Devil", "Член клуба", "", "", ""], ["EZY BLACK", "", "", "", ""], ["Fade", "", "", "", ""], ["FEDRA", "", "", "", ""], ["h0wk", "", "", "", ""], ["Holder", "", "", "", ""], ["Jeveksy", "", "", "", ""], ["Karl", "", "", "", ""], ["Komorebi", "", "", "", ""], ["L.e.x.", "", "", "", ""], ["Leeroyka", "", "", "", ""], ["Lucky Strike", "", "", "", ""], ["Morti", "", "", "", ""], ["MSR", "", "", "", ""], ["Murphy", "", "", "", ""], ["Namiko", "", "", "", ""], ["neWADA", "", "", "", ""], ["One", "", "", "", ""], ["Romanoff", "", "", "", ""], ["Shade", "", "", "", ""], ["smd", "", "", "", ""], ["smKv", "", "", "", ""], ["Sonya Blade", "", "", "", ""], ["Unicef", "", "", "", ""], ["VIP", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["wavysha", "", "", "", ""]],
- titles:[["Адвокат 77","да","",""],["Арривидерчи","","серебро, обычная","золото, обычная"],["Градиент","да","бронза, серебро, обычная, обычная, серебро","бронза, обычная, обычная, обычная"],["Казанская","","обычная, обычная, обычная","обычная"]],
+ titles:[["Адвокат 77","да","",""],["Арривидерчи","да","серебро, обычная","золото, обычная"],["Градиент","да","бронза, серебро, обычная, обычная, серебро","бронза, обычная, обычная, обычная"],["Казанская","","обычная, обычная, обычная","обычная"],["Unicef","","золото","серебро, обычная, обычная"]],
  sched:[{date:"25.12.2026",time:"",series:"TITAN LEAGUE",name:"TITAN LEAGUE QUAL #4",place:"",link:""},{date:"06.01.2027",time:"",series:"TITAN CUP",name:"TITAN CUP #1",place:"",link:""}]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
