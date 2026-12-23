@@ -129,14 +129,15 @@ details table th{background:var(--band);color:var(--ink)}
 .lb img{max-width:100%;max-height:100%;border-radius:12px}
 .lbx{position:absolute;top:10px;right:14px;font-size:34px;line-height:1;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
 @media(max-width:700px){.t10{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
-.nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pres{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#05071c;color:#fff;border:1.5px solid #3a3f72;flex:none}
 .pres svg{width:13px;height:13px}
-.tl{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.tp{--bdg:#e3e6ec;display:inline-flex;align-items:center;gap:2px;height:20px;border-radius:10px;padding:0 7px 0 5px;font-size:11px;font-weight:700;line-height:1}
-.tp svg{width:12px;height:12px}
-.tp.sv{background:#e3e6ec;color:#2f3445;border:1px solid #a9aebb}
-.tp.gd{--bdg:#ebc86c;background:#ebc86c;color:#5a3d05;border:1px solid #c9a03f}
+.tls{display:inline-flex;flex-direction:column;gap:3px}
+.tl{display:flex;gap:3px}
+.ti2{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%}
+.ti2 svg{width:11px;height:11px}
+.ti2.sv{background:#e3e6ec;color:#2f3445;border:1px solid #a9aebb}
+.ti2.gd{background:#ebc86c;color:#5a3d05;border:1px solid #c9a03f}
 .soon{text-align:center;padding:60px 0}
 .soon img{width:120px;opacity:.9}
 .soon h2{margin-top:18px}
@@ -216,14 +217,15 @@ function vSchedule(){
 const curQ=()=>{const y=today.getFullYear();return y<2027?0:y>2027?3:Math.floor(today.getMonth()/3)};
 const st=v=>/член/i.test(v)?"m":/резидент/i.test(v)?"r":"";
 const QN=["I","II","III","IV"];
-const SVG={crown:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19 19H5z" fill="currentColor"/></svg>',medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.4 7 21.5l5-2.6 5 2.6-1.6-8.1z" fill="currentColor" opacity=".75"/><circle cx="12" cy="9" r="6.2" fill="currentColor"/><circle cx="12" cy="9" r="3.1" fill="none" stroke="var(--bdg)" stroke-width="1.4"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="currentColor"/></svg>'};
+const SVG={crown:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19 19H5z" fill="currentColor"/></svg>',medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.4 7 21.5l5-2.6 5 2.6-1.6-8.1z" fill="currentColor" opacity=".75"/><circle cx="12" cy="9" r="6.2" fill="currentColor"/><circle cx="12" cy="9" r="3.1" fill="none" stroke="var(--bdg)" stroke-width="1.4"/></svg>',diamond:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11l4 5.6L12 20.8 2.5 9.1z" fill="currentColor"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="currentColor"/></svg>'};
 const yrs=v=>String(v||"").split(/[^0-9]+/).filter(Boolean).map(x=>x.slice(-2).padStart(2,"0"));
 function titlesOf(n){const r=(D.titles||[]).find(x=>(x[0]||"").trim().toLowerCase()==n.trim().toLowerCase());if(!r)return {p:false,a:[],b:[]};
  const a=[...yrs(r[2]).map(y=>[y,"sv","Гроссмейстер 20"+y]),...yrs(r[3]).map(y=>[y,"gd","Магистр 20"+y])].sort((x,y)=>x[0]-y[0]);
  const b=[...yrs(r[4]).filter(y=>!yrs(r[5]).includes(y)).map(y=>[y,"sv","Участник TOP-10 TITAN 20"+y]),...yrs(r[5]).map(y=>[y,"gd","Победитель TOP-10 TITAN 20"+y])].sort((x,y)=>x[0]-y[0]);
  return {p:/^(да|yes|\+|1|президент)/i.test((r[1]||"").trim()),a,b}}
-function nickCell(n){const t=titlesOf(n),pill=(ic,[y,c,tt])=>`<span class="tp ${c}" title="${esc(tt)}">${SVG[ic]}${y}</span>`;
- return `<div class="nm"><span>${esc(n)}</span>${t.p?`<span class="pres" title="Президент клуба">${SVG.crown}</span>`:""}</div>${t.a.length?`<div class="tl">${t.a.map(x=>pill("medal",x)).join("")}</div>`:""}${t.b.length?`<div class="tl">${t.b.map(x=>pill("star",x)).join("")}</div>`:""}`}
+function nickCell(n){const t=titlesOf(n),ic=(k,[y,c,tt])=>`<span class="ti2 ${c}" title="${esc(tt)}">${SVG[k]}</span>`;
+ const rows=(t.a.length?`<div class="tl">${t.a.map(x=>ic("star",x)).join("")}</div>`:"")+(t.b.length?`<div class="tl">${t.b.map(x=>ic("diamond",x)).join("")}</div>`:"");
+ return `<div class="nm"><span>${esc(n)}</span>${t.p?`<span class="pres" title="Президент клуба">${SVG.crown}</span>`:""}${rows?`<span class="tls">${rows}</span>`:""}</div>`}
 function vClub(){
  const q=curQ(),P=D.club.filter(r=>r[0]).map(r=>({n:r[0],q:r.slice(1,5).map(st)}));
  const cnt=k=>P.filter(p=>p.q[q]==k).length,ord={m:0,r:1,"":2};
