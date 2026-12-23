@@ -77,10 +77,12 @@ details table th{background:var(--band);color:var(--ink)}
 .fin h2{color:#fff;margin:0 0 4px}
 .fin .mute{color:#b9b0dc;margin:0 0 16px}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.slot{border:1.5px dashed #3a3f72;border-radius:12px;padding:10px 12px;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.slot{border:1.5px dashed #3a3f72;border-radius:12px;padding:8px 10px;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .slot i{font-style:normal;font-size:12px;color:#8b84b8}
 .slot b{font-size:16px;line-height:1.2;color:#5d6190;overflow-wrap:anywhere}
 .slot span{font-size:12px;color:#8b84b8}
+.rt{max-width:760px}
+.rt th.r,.rt td.r{text-align:center;width:120px}
 .slot.on{border:1.5px solid var(--pur);background:#1a1d45}
 .slot.on b{color:#fff}
 .slot.on span{color:#b9a6ec}
@@ -162,8 +164,7 @@ const played=l=>l.filter(q=>q.res.length);
 function vRating(){
  const R=rating(),pl1=played(D.league).length,pc=played(D.cup).length;
  if(!R.length)return `<p class="mute">Рейтинг появится после первого турнира.</p>`;
- return `<div class="lead"><div><b>${esc(R[0].n)}</b><span>лидер · ${R[0].tot} ${pl(R[0].tot,"очко","очка","очков")}</span></div><div><b>${R.length}</b><span>${pl(R.length,"игрок","игрока","игроков")} в рейтинге</span></div><div><b>${pl1+pc}</b><span>${pl(pl1+pc,"турнир сыгран","турнира сыграно","турниров сыграно")}</span></div></div>
- <table><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">League</th><th class="r">Cup</th><th class="r">Всего</th></tr></thead><tbody>${
+ return `<table class="rt"><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">League</th><th class="r">Cup</th><th class="r">Всего</th></tr></thead><tbody>${
  R.map((p,i)=>`<tr class="${i<10?"t":""}${i==9&&R.length>10?" cut":""}"><td class="n">${i+1}</td><td>${esc(p.n)}</td><td class="r">${p.lg||"–"}</td><td class="r">${p.cp||"–"}</td><td class="r tot">${p.tot}</td></tr>`).join("")
  }</tbody></table><p class="note">Топ-10 выделен. Очки TITAN LEAGUE и TITAN CUP складываются. При равенстве очков выше игрок с большей суммой результатов.</p>`;
 }
@@ -172,7 +173,7 @@ function vSeries(list,total,pts,label){
  const P=played(list).sort((a,b)=>b.num-a.num),F=list.filter(q=>!q.res.length).sort((a,b)=>a.num-b.num);
  let h="";
  if(label=="league"){const W=[];P.slice().sort((a,b)=>a.num-b.num).forEach(q=>{const w=q.res[0][0];if(!W.some(x=>x.n.toLowerCase()==w.toLowerCase()))W.push({n:w,q:q.num})});
-  h+=`<section class="fin"><h2>TITAN LEAGUE #1 FINAL</h2><p class="mute">Победители отборочных серий проходят в финал. ${W.length} из 20 мест занято.</p><div class="slots">${Array.from({length:20},(_,i)=>{const x=W[i];return x?`<div class="slot on"><i>${i+1}</i><b>${esc(x.n)}</b><span>QUAL #${x.q}</span></div>`:`<div class="slot"><i>${i+1}</i><b>—</b><span>свободно</span></div>`}).join("")}</div></section>`;}
+  h+=`<section class="fin"><h2>TITAN LEAGUE #1 FINAL</h2><p class="mute">Победители отборочных серий проходят в финал. ${W.length} из 20 мест занято.</p><div class="slots">${Array.from({length:20},(_,i)=>{const x=W[i];return x?`<div class="slot on"><span>QUAL #${x.q}</span><b>${esc(x.n)}</b></div>`:`<div class="slot"><span>свободно</span></div>`}).join("")}</div></section>`;}
  h+=`<div class="lead"><div><b>${P.length}${total?" / "+total:""}</b><span>${label=="league"?"отборочных серий сыграно":pl(P.length,"турнир сыгран","турнира сыграно","турниров сыграно")}</span></div>${F[0]?`<div><b>${esc(F[0].name.replace(/^TITAN (LEAGUE )?/,""))}</b><span>${label=="league"?"следующая":"следующий"}${dateOf(F[0])?" · "+fd(dateOf(F[0])):""}</span></div>`:""}</div>`;
  h+=`<h2>${label=="league"?"Отборочные серии":"Результаты"}</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(sn(q.name))}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
  if(F.length)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(sn(q.name))}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
