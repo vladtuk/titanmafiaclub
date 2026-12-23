@@ -43,7 +43,6 @@ nav a:focus-visible,.sec a:focus-visible{outline:2px solid #fff;outline-offset:2
  </div>
  <div class="wrap hero"><h1 id="h1">TITAN TOUR 2027</h1><p id="sub">Общий рейтинг</p></div>
  <nav id="nav"><div class="wrap">
-  <a href="#rating" data-v="rating">Рейтинг</a><a href="#league" data-v="league">TITAN LEAGUE</a><a href="#cup" data-v="cup">TITAN CUP</a><a href="#schedule" data-v="schedule">Расписание</a>
  </div></nav>
 </header>
 
@@ -112,6 +111,22 @@ details table th{background:var(--band);color:var(--ink)}
 .bd.r{background:light-dark(#e6dcfa,#3b2f6e);color:light-dark(#3d2a73,#efe8ff)}
 .bd.o{color:var(--mute);font-weight:400}
 @media(max-width:600px){.ros .q{width:auto;padding:8px 2px}.bd{display:flex;width:100%;min-height:30px;font-size:10px;padding:2px 3px;white-space:normal;line-height:1.2;letter-spacing:0}.bd.r{font-size:9.5px}.bd.o{min-height:0}}
+.ev10{background:var(--navy);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:26px}
+.ev10 h2{color:#fff;margin:6px 0 2px;font-size:clamp(26px,5vw,38px)}
+.ev10 .when{font-size:20px;font-weight:700;color:#b9a6ec;margin:0 0 10px}
+.ev10 p{margin:0 0 14px;color:#d8d2f2;max-width:640px}
+.t10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.t10 a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:10px;background:#1a1d45;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.t10 i{font-style:normal;color:#b9a6ec;font-size:13px;min-width:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cards figure{margin:0;scroll-margin-top:16px}
+.zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+.cards img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 22px rgba(5,7,28,.25)}
+.lb{position:fixed;inset:0;background:rgba(5,7,28,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:12px}
+.lbx{position:absolute;top:10px;right:14px;font-size:34px;line-height:1;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
+@media(max-width:700px){.t10{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
 .soon{text-align:center;padding:60px 0}
 .soon img{width:120px;opacity:.9}
 .soon h2{margin-top:18px}
@@ -204,14 +219,25 @@ function vClub(){
 
 
 const V=document.getElementById("view"),H=document.getElementById("h1"),S=document.getElementById("sub"),N=document.getElementById("nav");
-const VIEWS={rating:["TITAN TOUR 2027","Общий рейтинг",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub]};
+const VIEWS={rating:["TITAN TOUR 2027","Общий рейтинг",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
+const TOP=["EZY BLACK","Стоников","Градиент","Unicef","007","Dying Devil","Просто Толя","БВ","Телепат","MSR"];
+function vTop(){
+ return `<section class="ev10"><span class="tag">Финальный турнир</span><h2>TOP-10 TITAN 2026</h2><p class="when">6–7 февраля 2027</p><p>Десять лучших игроков клуба TITAN по итогам 2026 года. Именно они сыграют финальный турнир TOP-10 TITAN 2026.</p>
+ <ol class="t10">${TOP.map((n,i)=>`<li><a href="#top10-${i+1}"><i>${i+1}</i>${esc(n)}</a></li>`).join("")}</ol></section>
+ <div class="cards">${TOP.map((n,i)=>`<figure id="top10-${i+1}"><button class="zoom" data-img="top10/${i+1}.jpg" aria-label="Открыть карточку ${esc(n)}"><img src="top10/${i+1}.jpg" alt="${i+1} место — ${esc(n)}" loading="lazy" width="900" height="1195"></button></figure>`).join("")}</div>`;
+}
+const LB=document.createElement("div");LB.className="lb";LB.hidden=true;LB.innerHTML='<button class="lbx" aria-label="Закрыть">×</button><img alt="">';document.body.appendChild(LB);
+document.addEventListener("click",e=>{const z=e.target.closest(".zoom");if(z){LB.querySelector("img").src=z.dataset.img;LB.hidden=false;return}if(e.target.closest(".lb"))LB.hidden=true});
+addEventListener("keydown",e=>{if(e.key=="Escape")LB.hidden=true});
+const NAVS={tour:[["rating","Рейтинг"],["league","TITAN LEAGUE"],["cup","TITAN CUP"],["schedule","Расписание"]],club:[["club","Игроки клуба"],["top10","TOP-10 TITAN 2026"]]};
 function show(){
  let h=location.hash.slice(1),v=h.split("-")[0];if(!VIEWS[v])v="rating";
  const [t,s,f]=VIEWS[v];H.textContent=t;S.textContent=s;V.innerHTML=f();
- N.hidden=v=="club";document.getElementById("s-club").classList.toggle("on",v=="club");document.getElementById("s-tour").classList.toggle("on",v!="club");
- N.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));
+ const sec=(v=="club"||v=="top10")?"club":"tour";
+ N.firstElementChild.innerHTML=NAVS[sec].map(([k,l])=>`<a href="#${k}" class="${k==v?"on":""}">${l}</a>`).join("");
+ document.getElementById("s-club").classList.toggle("on",sec=="club");document.getElementById("s-tour").classList.toggle("on",sec=="tour");
  if(h.includes("-")){const el=document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}}
- document.title=(v=="club"?"TITAN MAFIA CLUB":t+(v=="rating"?"":" · TITAN TOUR 2027"));
+ document.title=(sec=="club"?t+(v=="club"?"":" · TITAN MAFIA CLUB"):t+(v=="rating"?"":" · TITAN TOUR 2027"));
 }
 addEventListener("hashchange",show);show();
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()});
