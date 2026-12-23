@@ -252,9 +252,8 @@ function vClub(){
  <h2>Игроки клуба · 2027</h2>
  <div class="lgd">
   <div class="li"><span class="lw"><span class="pres">${SVG.crown}</span></span><span>Президент клуба</span></div>
-  <div class="li"><span class="lw"><span class="ti2 bs">${SVG.star}</span></span><span>Участие в Магистрате</span></div>
-  <div class="li"><span class="lw"><span class="tp10 bs">TOP-10</span></span><span>Участие в TOP-10 TITAN</span></div>
-  <div class="li lrow"><span class="lc lw"><span class="ti2 gd">${SVG.star}</span><span class="ti2 sv">${SVG.star}</span><span class="ti2 bz">${SVG.star}</span></span><span>Цвет значка — призовое место: золото — 1, серебро — 2, бронза — 3</span></div>
+  <div class="li"><span class="lw"><span class="ti2 bs">${SVG.star}</span></span><span>Магистрат</span></div>
+  <div class="li"><span class="lw"><span class="tp10 bs">TOP-10</span></span><span>TOP-10 TITAN</span></div>
  </div>
  <table class="ros"><thead><tr><th>Ник</th>${QN.map((x,i)=>`<th class="q${i==q?" cur":""}">${x} кв.</th>`).join("")}</tr></thead><tbody>${
  L.map(p=>`<tr><td>${nickCell(p.n)}</td>${p.q.map((k,i)=>`<td class="q${i==q?" cur":""}">${b(k)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="5" class="mute">Никого нет</td></tr>`
