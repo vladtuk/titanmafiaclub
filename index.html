@@ -73,6 +73,18 @@ summary span{font-weight:400;color:var(--mute);font-size:15px}
 details[open] summary{border-bottom:1px solid var(--line)}
 details table th{background:var(--band);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fin{background:var(--navy);color:#fff;border-radius:16px;padding:22px 20px 24px;margin-bottom:26px}
+.fin h2{color:#fff;margin:0 0 4px}
+.fin .mute{color:#b9b0dc;margin:0 0 16px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.slot{border:1.5px dashed #3a3f72;border-radius:12px;padding:10px 12px;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.slot i{font-style:normal;font-size:12px;color:#8b84b8}
+.slot b{font-size:16px;line-height:1.2;color:#5d6190;overflow-wrap:anywhere}
+.slot span{font-size:12px;color:#8b84b8}
+.slot.on{border:1.5px solid var(--pur);background:#1a1d45}
+.slot.on b{color:#fff}
+.slot.on span{color:#b9a6ec}
+@media(max-width:700px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chip{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
 .chip b{display:block;font-size:15px}
 .chip span{color:var(--mute);font-size:13px}
@@ -120,7 +132,7 @@ const D={
  ],
  cup:[{num:1,name:"TITAN CUP #1",date:"06.01.2027",res:[]}],
  club:[["Градиент", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Сакура", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Арривидерчи", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Казанская", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Адвокат 77", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["Астер", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["_Бемби_", "", "", "", ""], [".ЗагадкА.", "", "", "", ""], ["007", "", "", "", ""], ["Адвокат", "", "", "", ""], ["Амадей", "", "", "", ""], ["Амарена", "", "", "", ""], ["Бабочка", "Резидент клуба", "", "", ""], ["Бант.", "", "", "", ""], ["Баунти", "", "", "", ""], ["БВ", "", "", "", ""], ["Богема", "", "", "", ""], ["Борец", "", "", "", ""], ["Вакси", "", "", "", ""], ["Декарт", "", "", "", ""], ["Еления Холовна", "", "", "", ""], ["Жэ", "", "", "", ""], ["Иван", "", "", "", ""], ["Икигай", "", "", "", ""], ["Иннабель", "", "", "", ""], ["Каватэ", "", "", "", ""], ["Король Лев", "Резидент клуба", "", "", ""], ["Красный Торнадо", "", "", "", ""], ["Лавандa", "", "", "", ""], ["Лила", "", "", "", ""], ["Монтана", "", "", "", ""], ["НАЛАЙТЕ", "", "", "", ""], ["Настасья Филипповна", "", "", "", ""], ["Никлаус", "", "", "", ""], ["Огонёк", "", "", "", ""], ["Один", "", "", "", ""], ["Просто Толя", "", "", "", ""], ["Пятница.", "", "", "", ""], ["Скаво", "", "", "", ""], ["Сладкая", "", "", "", ""], ["Стоников", "", "", "", ""], ["Телепат", "", "", "", ""], ["Терра", "Резидент клуба", "", "", ""], ["Триббиани", "", "", "", ""], ["Ультра", "", "", "", ""], ["Шейх", "", "", "", ""], ["Шпагат", "", "", "", ""], ["Юджин", "", "", "", ""], ["Bonk", "", "", "", ""], ["Dying Devil", "Член клуба", "", "", ""], ["EZY BLACK", "", "", "", ""], ["Fade", "", "", "", ""], ["FEDRA", "", "", "", ""], ["h0wk", "", "", "", ""], ["Holder", "", "", "", ""], ["Jeveksy", "", "", "", ""], ["Karl", "", "", "", ""], ["Komorebi", "", "", "", ""], ["L.e.x.", "", "", "", ""], ["Leeroyka", "", "", "", ""], ["Lucky Strike", "", "", "", ""], ["Morti", "", "", "", ""], ["MSR", "", "", "", ""], ["Murphy", "", "", "", ""], ["Namiko", "", "", "", ""], ["neWADA", "", "", "", ""], ["One", "", "", "", ""], ["Romanoff", "", "", "", ""], ["Shade", "", "", "", ""], ["smd", "", "", "", ""], ["smKv", "", "", "", ""], ["Sonya Blade", "", "", "", ""], ["Unicef", "", "", "", ""], ["VIP", "Член клуба", "Член клуба", "Член клуба", "Член клуба"], ["wavysha", "", "", "", ""]],
- sched:[{date:"06.01.2027",time:"",series:"TITAN CUP",name:"TITAN CUP #1",place:"",link:""}]
+ sched:[{date:"25.12.2026",time:"",series:"TITAN LEAGUE",name:"TITAN LEAGUE QUAL #4",place:"",link:""},{date:"06.01.2027",time:"",series:"TITAN CUP",name:"TITAN CUP #1",place:"",link:""}]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const f1=x=>x.toFixed(1).replace(".",",");
@@ -143,22 +155,27 @@ function rating(){
  add(D.league,"lg");add(D.cup,"cp");
  return Object.values(m).map(x=>(x.tot=x.lg+x.cp,x)).sort((a,b)=>b.tot-a.tot||b.sum-a.sum);
 }
+const dn=n=>String(n).replace(/^TITAN LEAGUE QUAL\s*#/i,"TITAN LEAGUE #1 · QUAL #");
+const sn=n=>String(n).replace(/^TITAN LEAGUE QUAL\s*#/i,"QUAL #");
 const played=l=>l.filter(q=>q.res.length);
 
 function vRating(){
  const R=rating(),pl1=played(D.league).length,pc=played(D.cup).length;
  if(!R.length)return `<p class="mute">Рейтинг появится после первого турнира.</p>`;
  return `<div class="lead"><div><b>${esc(R[0].n)}</b><span>лидер · ${R[0].tot} ${pl(R[0].tot,"очко","очка","очков")}</span></div><div><b>${R.length}</b><span>${pl(R.length,"игрок","игрока","игроков")} в рейтинге</span></div><div><b>${pl1+pc}</b><span>${pl(pl1+pc,"турнир сыгран","турнира сыграно","турниров сыграно")}</span></div></div>
- <table><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">Очки</th></tr></thead><tbody>${
- R.map((p,i)=>`<tr class="${i<10?"t":""}${i==9&&R.length>10?" cut":""}"><td class="n">${i+1}</td><td>${esc(p.n)}</td><td class="r tot">${p.tot}</td></tr>`).join("")
+ <table><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">League</th><th class="r">Cup</th><th class="r">Всего</th></tr></thead><tbody>${
+ R.map((p,i)=>`<tr class="${i<10?"t":""}${i==9&&R.length>10?" cut":""}"><td class="n">${i+1}</td><td>${esc(p.n)}</td><td class="r">${p.lg||"–"}</td><td class="r">${p.cp||"–"}</td><td class="r tot">${p.tot}</td></tr>`).join("")
  }</tbody></table><p class="note">Топ-10 выделен. Очки TITAN LEAGUE и TITAN CUP складываются. При равенстве очков выше игрок с большей суммой результатов.</p>`;
 }
 function resTable(q){return `<table><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">Результат</th><th class="r">Очки</th></tr></thead><tbody>${q.res.map(([n,r,p],i)=>`<tr><td class="n">${i+1}</td><td>${esc(n)}</td><td class="r">${f1(r)}</td><td class="r">${p}</td></tr>`).join("")}</tbody></table>`}
 function vSeries(list,total,pts,label){
  const P=played(list).sort((a,b)=>b.num-a.num),F=list.filter(q=>!q.res.length).sort((a,b)=>a.num-b.num);
- let h=`<div class="lead"><div><b>${P.length}${total?" / "+total:""}</b><span>${label=="league"?"отборочных серий сыграно":pl(P.length,"турнир сыгран","турнира сыграно","турниров сыграно")}</span></div>${F[0]?`<div><b>${esc(F[0].name.replace(/^TITAN (LEAGUE )?/,""))}</b><span>${label=="league"?"следующая":"следующий"}${dateOf(F[0])?" · "+fd(dateOf(F[0])):""}</span></div>`:""}</div>`;
- h+=`<h2>Результаты</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(q.name)}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
- if(F.length)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(q.name)}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
+ let h="";
+ if(label=="league"){const W=[];P.slice().sort((a,b)=>a.num-b.num).forEach(q=>{const w=q.res[0][0];if(!W.some(x=>x.n.toLowerCase()==w.toLowerCase()))W.push({n:w,q:q.num})});
+  h+=`<section class="fin"><h2>TITAN LEAGUE #1 FINAL</h2><p class="mute">Победители отборочных серий проходят в финал. ${W.length} из 20 мест занято.</p><div class="slots">${Array.from({length:20},(_,i)=>{const x=W[i];return x?`<div class="slot on"><i>${i+1}</i><b>${esc(x.n)}</b><span>QUAL #${x.q}</span></div>`:`<div class="slot"><i>${i+1}</i><b>—</b><span>свободно</span></div>`}).join("")}</div></section>`;}
+ h+=`<div class="lead"><div><b>${P.length}${total?" / "+total:""}</b><span>${label=="league"?"отборочных серий сыграно":pl(P.length,"турнир сыгран","турнира сыграно","турниров сыграно")}</span></div>${F[0]?`<div><b>${esc(F[0].name.replace(/^TITAN (LEAGUE )?/,""))}</b><span>${label=="league"?"следующая":"следующий"}${dateOf(F[0])?" · "+fd(dateOf(F[0])):""}</span></div>`:""}</div>`;
+ h+=`<h2>${label=="league"?"Отборочные серии":"Результаты"}</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(sn(q.name))}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
+ if(F.length)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(sn(q.name))}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
  const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});
  h+=`<h2>Очки за места</h2><div class="scale">${g.map(x=>`<span>${x.a==x.b?x.a:x.a+"–"+x.b} место: <b>${x.p}</b></span>`).join("")}</div>`;
  return h;
@@ -166,7 +183,7 @@ function vSeries(list,total,pts,label){
 function vSchedule(){
  const E=D.sched.map(e=>({...e,d:pd(e.date)})).filter(e=>e.d);
  const up=E.filter(e=>e.d>=today).sort((a,b)=>a.d-b.d),past=E.filter(e=>e.d<today).sort((a,b)=>b.d-a.d);
- const row=(e,p)=>`<div class="ev${p?" past":""}"><div class="d"><b>${e.d.getDate()}</b><span>${MS[e.d.getMonth()]} · ${WD[e.d.getDay()]}</span></div><div>${e.series?`<span class="tag">${esc(e.series)}</span>`:""}<h3>${esc(e.name)}</h3><p>${[fd(e.d),e.time,e.place].filter(Boolean).map(esc).join(" · ")}</p>${e.link&&/^https?:\/\//.test(e.link)?`<p><a href="${esc(e.link)}">Подробнее</a></p>`:""}</div></div>`;
+ const row=(e,p)=>`<div class="ev${p?" past":""}"><div class="d"><b>${e.d.getDate()}</b><span>${MS[e.d.getMonth()]} · ${WD[e.d.getDay()]}</span></div><div>${e.series?`<span class="tag">${esc(e.series)}</span>`:""}<h3>${esc(dn(e.name))}</h3><p>${[fd(e.d),e.time,e.place].filter(Boolean).map(esc).join(" · ")}</p>${e.link&&/^https?:\/\//.test(e.link)?`<p><a href="${esc(e.link)}">Подробнее</a></p>`:""}</div></div>`;
  return `<h2>Ближайшие турниры</h2>`+(up.length?up.map(e=>row(e)).join(""):`<p class="mute">Новые даты скоро появятся.</p>`)+(past.length?`<h2>Прошедшие</h2>`+past.map(e=>row(e,1)).join(""):"");
 }
 const curQ=()=>{const y=today.getFullYear();return y<2027?0:y>2027?3:Math.floor(today.getMonth()/3)};
@@ -176,7 +193,7 @@ function vClub(){
  const q=curQ(),P=D.club.filter(r=>r[0]).map(r=>({n:r[0],q:r.slice(1,5).map(st)}));
  const cnt=k=>P.filter(p=>p.q[q]==k).length,ord={m:0,r:1,"":2};
  const L=P.slice().sort((a,b)=>ord[a.q[q]]-ord[b.q[q]]||a.n.localeCompare(b.n,"ru"));
- const b=k=>k=="m"?`<span class="bd m">Член клуба</span>`:k=="r"?`<span class="bd r">Резидент клуба</span>`:`<span class="bd o">–</span>`;
+ const b=k=>k=="m"?`<span class="bd m">Член клуба</span>`:k=="r"?`<span class="bd r">Резидент</span>`:`<span class="bd o">–</span>`;
  return `<div class="lead"><div><b>${P.length}</b><span>${pl(P.length,"игрок","игрока","игроков")} в клубе</span></div></div>
  <h2>Игроки клуба · 2027</h2>
  <table class="ros"><thead><tr><th>Ник</th>${QN.map((x,i)=>`<th class="q${i==q?" cur":""}">${x} кв.</th>`).join("")}</tr></thead><tbody>${
@@ -186,7 +203,7 @@ function vClub(){
 
 
 const V=document.getElementById("view"),H=document.getElementById("h1"),S=document.getElementById("sub"),N=document.getElementById("nav");
-const VIEWS={rating:["TITAN TOUR 2027","Общий рейтинг",vRating],league:["TITAN LEAGUE","Отборочные турниры TITAN TOUR 2027",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub]};
+const VIEWS={rating:["TITAN TOUR 2027","Общий рейтинг",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub]};
 function show(){
  let h=location.hash.slice(1),v=h.split("-")[0];if(!VIEWS[v])v="rating";
  const [t,s,f]=VIEWS[v];H.textContent=t;S.textContent=s;V.innerHTML=f();
