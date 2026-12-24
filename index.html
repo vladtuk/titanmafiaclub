@@ -366,7 +366,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape")document.querySelecto
 function vClub(){
  const q=curQ(),P=D.club.filter(r=>r[0]).map(r=>({n:r[0],q:r.slice(1,5).map(st)}));
  const cnt=k=>P.filter(p=>p.q[q]==k).length,ord={m:0,r:1,"":2};
- const rk=n=>{const t=titlesOf(n);return [t.p?0:1,t.n]};const L=P.slice().sort((a,b)=>{const x=rk(a.n),y=rk(b.n);return x[0]-y[0]||y[1]-x[1]||a.n.localeCompare(b.n,"ru",{ignorePunctuation:true,sensitivity:"base"})});
+ const rk=n=>{const t=titlesOf(n);return t.p?0:t.m?1:t.g?2:3};const L=P.slice().sort((a,b)=>{return rk(a.n)-rk(b.n)||a.n.localeCompare(b.n,"ru",{ignorePunctuation:true,sensitivity:"base"})});
  const b=k=>k=="m"?`<span class="bd m">Член клуба</span>`:k=="r"?`<span class="bd r">Резидент</span>`:`<span class="bd o">–</span>`;
  return `<h2>Игроки клуба · 2027</h2>
  <div class="lgd">
