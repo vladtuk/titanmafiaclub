@@ -160,7 +160,7 @@ details table th{background:var(--band);color:var(--ink)}
 .pc-tc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:14px;background:light-dark(#f4f1fb,#1b2050)}
 .pc-tc b{font-size:26px;line-height:1}
 .pc-tc small{font-size:12px;color:light-dark(#7a7696,#a9a5cc);text-align:center}
-.md.big{width:40px;height:40px;font-size:19px}
+.cup{width:52px;height:58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .pc-y{font-size:12px;font-weight:700;color:light-dark(#9a96b5,#8a86b0);margin:10px 0 4px;letter-spacing:.04em}
 .pc-l{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px}
 .pc-l span:last-child{overflow:hidden;text-overflow:ellipsis}
@@ -312,6 +312,16 @@ const PROF={"градиент":{name:"Владислав",city:"Москва",pl
 const PHOTO={"градиент":"photos/gradient.jpg"};
 const AWD={"градиент":[["ФСМ",AW],["МСЛ",{p:[[2025,2,"Чемпионат МСЛ"],[2024,3,"Лига 7+3"]],t:[]}],["ФИИМ",{p:[[2021,1,"Кубок Бэкхана 2021"],[2021,2,"Кубок Нартов 2021"],[2021,2,"Partigiano Coppa 2021"],[2021,3,"MWT Grossmeisters 2021"],[2021,3,"Golden Nox 2021"]],t:[[2021,2,"Game of Thrones 2021"],[2021,2,"Фантастические твари Team Cup 2021"]]}]]};
 const MDC=["","gd","sv","bz"];
+const CUPC={1:["#fff6c4","#ffd84a","#d99e08","#a87400","#5a3d05"],2:["#ffffff","#e3e7ee","#a9b1c0","#6f788b","#2f3445"],3:["#ffd9b5","#e8925a","#b8622a","#7a3a10","#3a1a05"]};
+function CUP(i){const [a,b,c,d,t]=CUPC[i],g="cg"+i,h="ch"+i;return `<svg class="cup" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".35" stop-color="${b}"/><stop offset=".7" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${h}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${d}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
+<path d="M14 10 C3 10 2 20 6 26 C9 31 14 33 18 33" fill="none" stroke="url(#${h})" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M50 10 C61 10 62 20 58 26 C55 31 50 33 46 33" fill="none" stroke="url(#${h})" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M13 5 H51 V20 C51 33 43 42 32 42 C21 42 13 33 13 20 Z" fill="url(#${g})" stroke="${d}" stroke-width="1"/>
+<path d="M18 9 C18 22 20 31 25 36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="28" y="41" width="8" height="10" fill="url(#${h})"/>
+<path d="M22 51 H42 L45 58 H19 Z" fill="url(#${g})" stroke="${d}" stroke-width="1"/>
+<rect x="15" y="58" width="34" height="9" rx="2" fill="url(#${h})" stroke="${d}" stroke-width="1"/>
+<text x="32" y="27" text-anchor="middle" font-family="Fira Sans,system-ui,sans-serif" font-weight="800" font-size="17" fill="${t}">${i}</text></svg>`}
 const TITLED=/global\s*game|masters|elo\s*game|grossmeisters/i;
 function effY(x){const m=TITLED.test(x[2])&&String(x[2]).match(/(20\d\d)/);return m?[+m[1],x[1],x[2]]:x}
 function zach(tt,a){if(!a||!a.length)return "";a=a.map(effY);const c=i=>a.filter(x=>x[1]==i).length;const ys=[...new Set(a.map(x=>x[0]))].sort((x,y)=>y-x);
@@ -332,7 +342,7 @@ function openCard(n){const t=titlesOf(n),r=(D.titles||[]).find(x=>nk(x[0])==nk(n
   ${t.p?`<div class="pc-t"><span class="pres">${SVG.crown}</span>Президент клуба</div>`:""}</div></div>
   <div class="pc-mid${PHOTO[nk(n)]?"":" nophoto"}">${PHOTO[nk(n)]?`<div class="pc-ph${t.p?" pres-r":""}"><img src="${PHOTO[nk(n)]}" alt=""></div>`:""}<div class="pc-s">${(()=>{const pf=PROF[nk(n)]||{},o=[];if(pf.name)o.push(["Имя",esc(pf.name)]);const yr=v=>{const m=String(v||"").match(/(\d{4})/);return m?"с "+m[1]+" года":esc(v)};if(pf.city)o.push(["Город",esc(pf.city)]);if(pf.plays)o.push(["Стаж",yr(pf.plays)]);return o.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")})()}</div></div>
  </div>
- <div class="pc-b">${(()=>{const F=AWD[nk(n)]||[];if(!F.length)return "";const all=F.flatMap(([f,d])=>[...(d.p||[]),...(d.t||[])]);const c=i=>all.filter(x=>x[1]==i).length;return `<div class="pc-tot pc-r"><div class="pc-fh">Награды</div><div class="pc-tg">${[1,2,3].map(i=>`<div class="pc-tc"><span class="md big ${MDC[i]}">${i}</span><b>${c(i)}</b><small>${["","первых","вторых","третьих"][i]} ${pl(c(i),"место","места","мест")}</small></div>`).join("")}</div></div>`})()}${(AWD[nk(n)]||[]).map(([fn,d])=>`<div class="pc-f pc-r"><div class="pc-fh">${fn}</div>${zach("Личный зачёт",d.p)}${zach("Командный зачёт",d.t)}</div>`).join("")||`<div class="pc-e" style="padding:18px 0">Призовых мест пока нет</div>`}</div>
+ <div class="pc-b">${(()=>{const F=AWD[nk(n)]||[];if(!F.length)return "";const all=F.flatMap(([f,d])=>[...(d.p||[]),...(d.t||[])]);const c=i=>all.filter(x=>x[1]==i).length;return `<div class="pc-tot pc-r"><div class="pc-fh">Награды</div><div class="pc-tg">${[1,2,3].map(i=>`<div class="pc-tc">${CUP(i)}<b>${c(i)}</b></div>`).join("")}</div></div>`})()}${(AWD[nk(n)]||[]).map(([fn,d])=>`<div class="pc-f pc-r"><div class="pc-fh">${fn}</div>${zach("Личный зачёт",d.p)}${zach("Командный зачёт",d.t)}</div>`).join("")||`<div class="pc-e" style="padding:18px 0">Призовых мест пока нет</div>`}</div>
  </div></div>`)}
 const hasCard=n=>!!(AWD[nk(n)]||PROF[nk(n)]||PHOTO[nk(n)]);
 document.addEventListener("click",e=>{const x=e.target.closest(".nmc>span.nk-c");if(x)openCard(x.textContent)});
