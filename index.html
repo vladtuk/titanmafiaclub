@@ -388,7 +388,7 @@ function vClub(){
   <div class="li"><span class="rg rm">${SYM_M}</span><span>Магистр</span></div>
  </div>
  <table class="ros ros1"><thead><tr><th>Ник</th><th class="rgc">Регалии</th><th class="stc">Статус</th></tr></thead><tbody>${
- L.map(p=>{const cur=p.q[q]||p.q.slice(0,q).reverse().find(Boolean)||p.q.find(Boolean)||"";return `<tr><td>${nickCell(p.n)}</td><td class="rgc">${rgB(titlesOf(p.n))}</td><td class="stc">${cur?`<div class="stw">${b(cur)}<div class="qd">${p.q.map((k,i)=>`<i class="${k||"e"}${i==q?" now":""}" title="${QN[i]} кв. — ${k?"взнос оплачен":"не оплачен"}"></i>`).join("")}</div></div>`:`<span class="bd o">–</span>`}</td></tr>`}).join("")||`<tr><td colspan="3" class="mute">Никого нет</td></tr>`
+ L.map(p=>{const cur=p.q[q]||p.q.slice(0,q).reverse().find(Boolean)||p.q.find(Boolean)||"r";return `<tr><td>${nickCell(p.n)}</td><td class="rgc">${rgB(titlesOf(p.n))}</td><td class="stc">${cur?`<div class="stw">${b(cur)}<div class="qd">${p.q.map((k,i)=>`<i class="${k||"e"}${i==q?" now":""}" title="${QN[i]} кв. — ${k?"взнос оплачен":"не оплачен"}"></i>`).join("")}</div></div>`:`<span class="bd o">–</span>`}</td></tr>`}).join("")||`<tr><td colspan="3" class="mute">Никого нет</td></tr>`
  }</tbody></table><p class="note">Кружки под статусом — четыре квартала 2027 года: закрашенный кружок — взнос за квартал оплачен, пустой — не оплачен.</p>`;
 }
 
