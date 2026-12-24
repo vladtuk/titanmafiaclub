@@ -389,7 +389,7 @@ const TCITY={"МСЛ|голодныеигры3сезон":"Минск","ФСМ|�
 const MX0=-0.20943951023931956,MY0=-2.0973239967195934,MSC=353.677651315323;const PXY=(lo,la)=>{const x=lo*Math.PI/180,y=-Math.log(Math.tan(Math.PI/4+Math.min(la,82)*Math.PI/360));return [(x-MX0)*MSC,(y-MY0)*MSC]};
 function vMap(){
  const st={};
- for(const k in AWD)for(const [f,d] of AWD[k])for(const e of [...(d.p||[]),...(d.t||[])]){const c=TCITY[f+"|"+TN(e[2])];if(!c||!CLL[c])continue;const x=st[c]||(st[c]={c,n:0,pl:new Set()});x.n++;x.pl.add(k)}
+ for(const k in AWD)for(const [f,d] of AWD[k])for(const e of [...(d.p||[]),...(d.t||[])]){const c=f=="МСЛ"?"Минск":TCITY[f+"|"+TN(e[2])];if(!c||!CLL[c])continue;const x=st[c]||(st[c]={c,n:0,pl:new Set()});x.n++;x.pl.add(k)}
  const S=Object.values(st).map(x=>{const [px,py]=PXY(...CLL[x.c]);return Object.assign(x,{x:px,y:py})}).sort((a,b)=>b.n-a.n);
  const MR=['Москва','Зеленоград','Балашиха','Подольск'];const M=S.filter(x=>MR.includes(x.c));const DS=S.filter(x=>!MR.includes(x.c));
  if(M.length){const m=M.find(z=>z.c=='Москва')||M[0];DS.unshift({c:'Москва и область',x:m.x,y:m.y,n:M.reduce((a,b)=>a+b.n,0)})}
