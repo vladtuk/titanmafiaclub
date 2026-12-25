@@ -469,6 +469,7 @@ button.slot:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(85,88,255,
 .cup-r .lead>div{padding:14px 16px!important}.cup-r .lead b{font-size:clamp(22px,2.4vw,30px)!important;white-space:nowrap}.cup-r .lead span{font-size:10px!important;line-height:1.5!important;display:block}
 .ci>.ci-l{display:flex;flex-direction:column}.ci>.ci-l .ci-s{flex:1;align-items:center}.ci>.ci-l .ci-s:last-child{border-bottom:0}
 .lg-pts{align-self:stretch}.pts.in{border:0!important;background:none!important;padding:0!important;backdrop-filter:none!important;margin-top:12px!important}.pts.in .pts-h{color:#dfe0ff!important;font-weight:800}
+.rs-im{position:relative;max-width:min(1280px,100%);max-height:92vh}.rs-im img{display:block;max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.rs-im .rs-x{right:6px;top:2px;color:#fff;text-shadow:0 2px 8px #000;z-index:2}
 </style>
 <style id="ny-css">
 #ny-snow{position:fixed;inset:0;pointer-events:none;z-index:59}
@@ -969,8 +970,9 @@ function vCap(){const S=CAP.series,done=S.length,next=done<CAP.total?done+1:null
  <div class="cp-how"><div><b>10</b><span>отборочных серий</span></div><div><b>10</b><span>игроков в серии</span></div><div><b>5</b><span>игр в серии</span></div><div><b>1</b><span>финальный стол капитанов</span></div></div>
  <ol class="cp-st"><li>Победитель серии становится <b>капитаном</b>.</li><li>Капитан зовёт 9 игроков и собирает <b>следующую серию</b>.</li><li>Каждый капитан проходит в <b>финал</b> — за финальный капитанский стол.</li><li>10 капитанов играют финал и борются за <b>денежный приз</b>.</li></ol>
  <div id="cp-lb" class="cp-lb" onclick="if(event.target===this||event.target.classList.contains('cp-x'))this.classList.remove('on')"><button class="cp-x" aria-label="Закрыть">×</button><img alt=""></div>`}
+const LQIMG={1:"league/q1.jpg",2:"league/q2.jpg",3:"league/q3.jpg"};
 function lqOpen(n){const q=D.league.find(x=>x.num==n);if(!q||!q.res.length)return;let b=document.getElementById("rs-lb");if(!b){b=document.createElement("div");b.id="rs-lb";b.className="rs-lb";b.onclick=e=>{if(e.target===b||e.target.closest(".rs-x"))b.classList.remove("on")};document.body.appendChild(b)}
- b.innerHTML=`<div class="rs-p"><button class="rs-x" aria-label="Закрыть">×</button><div class="rs-k">TITAN LEAGUE #1</div><h3>${esc(sn(q.name))}</h3><p class="mute">${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</p>${resTable(q)}</div>`;b.classList.add("on")}
+ b.innerHTML=LQIMG[n]?`<div class="rs-im"><button class="rs-x" aria-label="Закрыть">×</button><img src="${LQIMG[n]}" alt="${esc(sn(q.name))}: результаты"></div>`:`<div class="rs-p"><button class="rs-x" aria-label="Закрыть">×</button><div class="rs-k">TITAN LEAGUE #1</div><h3>${esc(sn(q.name))}</h3><p class="mute">${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</p>${resTable(q)}</div>`;b.classList.add("on")}
 addEventListener("keydown",e=>{if(e.key=="Escape"){const b=document.getElementById("rs-lb");if(b)b.classList.remove("on")}});
 function capOpen(i){const b=document.getElementById("cp-lb");b.querySelector("img").src=CAP.series[i].img;b.classList.add("on")}
 /* ФСМ турниры TITAN: [название, город, дата, ссылка на группу ВК] */
