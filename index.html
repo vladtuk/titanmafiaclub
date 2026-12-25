@@ -422,6 +422,16 @@ summary span{font-family:"Fira Sans",sans-serif;text-transform:none;font-weight:
 .t10-tb td.sc{font-weight:700}
 .t10-tb td.n .tn-md{width:24px;height:24px;font-size:12px}
 @media(max-width:600px){.t10-win{flex-direction:column;align-items:flex-start}.t10-ph{width:150px}.t10-wi{padding-right:0}.t10-tabs a{text-decoration:none;font-size:13px;padding:9px 12px}.fs-row{grid-template-columns:1fr auto}}
+
+.ov-t{text-decoration:none;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s;padding-right:38px}
+.ov-t:hover{transform:translateX(3px);border-color:rgba(140,142,255,.6);box-shadow:0 0 24px rgba(85,88,255,.25)}
+.ov-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:24px;color:#a6a8ff;line-height:1}
+.ov-m{align-self:stretch;justify-content:center}
+.ov-m::before{display:none}
+.ov-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ov-pill,.ov-m small{position:relative;z-index:1}
+.ov-m small{background:#04040d;padding:0 4px}
+@media(max-width:760px){.ov-ln{display:none}.ov-m::before{display:block}}
 </style>
 <style id="ny-css">
 #ny-snow{position:fixed;inset:0;pointer-events:none;z-index:59}
@@ -727,10 +737,11 @@ const sn=n=>String(n).replace(/^TITAN LEAGUE QUAL\s*#/i,"QUAL #");
 const played=l=>l.filter(q=>q.res.length);
 
 function ttOver(){
- const T=[["TITAN CUP","Однодневный турнир","8–10"],["TITAN LEAGUE","Серийный турнир","2"],["TITAN STARS","Закрытый турнир по приглашениям","1–2"]];
- return `<section class="ov"><div class="ov-l">${T.map(([n,d,c])=>`<div class="ov-t"><div><b>${n}</b><span>${d}</span></div><div class="ov-c"><b>${c}</b><span>за сезон</span></div></div>`).join("")}</div>
- <div class="ov-m"><span class="ov-pill">очки</span><small>за каждый турнир</small></div>
+ const T=[["TITAN CUP","Однодневный турнир","8–10","#cup"],["TITAN LEAGUE","Серийный турнир","2–4","#league"],["TITAN STARS","Закрытый турнир по приглашениям","1–2","#stars"]];
+ return `<section class="ov"><div class="ov-l">${T.map(([n,d,c,h])=>`<a class="ov-t" href="${h}"><div><b>${n}</b><span>${d}</span></div><div class="ov-c"><b>${c}</b><span>за сезон</span></div><i class="ov-go">›</i></a>`).join("")}</div>
+ <div class="ov-m"><svg class="ov-ln" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ovg" x1="0" x2="1"><stop offset="0" stop-color="#6466ff"/><stop offset="1" stop-color="#a6a8ff"/></linearGradient></defs><path d="M0,16 C40,16 30,50 60,50 M0,50 L60,50 M0,84 C40,84 30,50 60,50 M60,50 L120,50" fill="none" stroke="url(#ovg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="ov-pill">очки</span></div>
  <div class="ov-f"><div class="ov-k">Итоговый турнир года</div><div class="ov-h">TITAN FINALS</div><div class="ov-n">10</div><div class="ov-k">лучших игроков</div><div class="ov-p">Призовой от 300 000 ₽</div></div></section>`}
+function vStars(){return `<a class="tnBack" href="#info" style="display:inline-block;margin:0 0 16px;font-weight:700;color:#a6a8ff;text-decoration:none">‹ Информация</a><section class="ci"><div class="ci-l"><div class="ci-k">TITAN TOUR 2027</div><div class="ci-h">TITAN<br><em>STARS</em></div><div class="ci-d">Закрытый турнир по приглашениям</div><div class="ci-s"><b>1–2</b><span>за сезон</span></div></div><div class="ci-r"><div class="pts-h ci-rh">Подробности скоро</div><p style="color:#c3c5ee;margin:8px 0 0">Формат, состав участников и очки за места TITAN STARS появятся здесь позже.</p></div></section>`}
 function cupInfo(chart){return `<section class="ci"><div class="ci-l"><div class="ci-k">TITAN TOUR 2027</div><div class="ci-h">TITAN<br><em>CUP</em></div><div class="ci-d">Однодневный турнир</div><div class="ci-s"><b>10</b><span>игр</span></div><div class="ci-s"><b>40</b><span>игроков</span></div><div class="ci-s"><b class="ci-m">50 000 ₽</b><span>призовой</span></div></div>${chart}</section>`}
 function ptsBox(t,pts,cls){const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});const pm=Math.max(...g.map(x=>x.p));
  return `<div class="pts ${cls||""}"><div class="pts-h">${t}</div>${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:${Math.max(2,x.p/pm*100).toFixed(1)}%"></i><b>${x.p}</b></div></div>`).join("")}</div>`}
@@ -740,11 +751,10 @@ function leagueInfo(){const c=(k,v)=>`<div class="ci-s2"><b${/₽/.test(v)?' cla
  <div class="lg2"><div><div class="lg2-h">League Qual</div>${c("серий","20")}${c("игроков","10")}${c("игр","5")}</div><div><div class="lg2-h">League Final</div>${c("игроков","20")}${c("игр","8+8")}${c("призовой","100 000 ₽")}</div></div></div>
  <div class="ci-r"><div class="pts-h ci-rh">Очки за место</div>${ptsBox("League Qual",LEAGUE_PTS)}${ptsBox("League Final",LFIN_PTS)}</div></section>`}
 function vInfo(){
- const st=[["1","Играй турниры тура","В сезоне проходят турниры трёх видов: однодневные TITAN CUP, серийный TITAN LEAGUE и закрытый TITAN STARS по приглашениям."],["2","Набирай очки","За каждое место на турнире начисляются очки рейтинга. Очки со всех турниров складываются в общий рейтинг TITAN TOUR 2027."],["3","Попади в десятку","10 лучших игроков рейтинга по итогам сезона выходят в итоговый турнир года — TITAN FINALS с призовым фондом от 300 000 ₽."]];
- return `<section class="ii"><p class="ii-lead">TITAN TOUR 2027 — рейтинговая серия турниров клуба TITAN. Весь сезон игроки набирают очки на турнирах тура, а лучшие десять встречаются в финале года.</p></section>
+ const st=[["1","Играй турниры тура","В сезоне проходят турниры трёх видов: однодневные TITAN CUP на 10 игр, серийные TITAN LEAGUE (отбор — 5 игр в будни + финал 8+8 игр на выходных) и закрытый TITAN STARS по приглашению."],["2","Набирай очки","Очки начисляются за каждое место на всех турнирах и затем складываются в общий рейтинг TITAN TOUR 2027."],["3","Попади в десятку","10 лучших игроков рейтинга по итогам сезона выходят в итоговый турнир года — TITAN FINALS с призовым фондом от 300 000 ₽."]];
+ return `<section class="ii"><p class="ii-lead">TITAN TOUR 2027 — соревновательный сезон от клуба TITAN. В течение года игроки набирают очки на различных турнирах сезона, а лучшие 10 игроков попадают в итоговый турнир.</p></section>
  <h2>Как пройти в TITAN FINALS</h2>${ttOver()}
  <div class="ii-st">${st.map(([n,h,t])=>`<div class="ii-s"><span class="ii-n">${n}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div>
- <h2>Турниры тура</h2><div class="ii-g"><a class="ii-c" href="#cup"><b>TITAN CUP</b><span>Однодневный турнир · 10 игр · 40 игроков · призовой 50 000 ₽</span><i>Очки и результаты →</i></a><a class="ii-c" href="#league"><b>TITAN LEAGUE</b><span>Серийный турнир · 20 отборочных серий и финал на 20 игроков · призовой 100 000 ₽</span><i>Серии и финал →</i></a><div class="ii-c"><b>TITAN STARS</b><span>Закрытый турнир по приглашениям · <nobr>1–2 за сезон</nobr></span><i class="ii-soon">Подробности скоро</i></div></div>
  <div class="ii-cta"><a href="#rating">Смотреть рейтинг</a><a href="#schedule" class="ghost">Расписание</a></div>`}
 function vRating(){
  const R=rating(),pl1=played(D.league).length,pc=played(D.cup).length;const mx=Math.max(1,...R.map(x=>x.tot));
@@ -890,7 +900,7 @@ function vClub(){
 
 
 const V=document.getElementById("view"),H=document.getElementById("h1"),S=document.getElementById("sub"),N=document.getElementById("nav");
-const VIEWS={info:["TITAN TOUR 2027","Рейтинговая серия клуба TITAN",vInfo],rating:["Рейтинг","Общий рейтинг TITAN TOUR 2027",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],map:["Карта побед","Где игроки TITAN брали призовые места",vMap],tourn:["Наши турниры","Турниры клуба TITAN",vTourn],cap:["Капитанский стол","Клубная серия TITAN",vCap],fsm:["ФСМ турниры TITAN","Турниры клуба в рейтинге ФСМ",vFsm],t10:["TOP-10 TITAN","Итоговый турнир года",vT10],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
+const VIEWS={info:["TITAN TOUR 2027","Рейтинговая серия клуба TITAN",vInfo],stars:["TITAN STARS","Закрытый турнир по приглашениям",vStars],rating:["Рейтинг","Общий рейтинг TITAN TOUR 2027",vRating],league:["TITAN LEAGUE","TITAN LEAGUE #1 · отборочные серии и финал",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],map:["Карта побед","Где игроки TITAN брали призовые места",vMap],tourn:["Наши турниры","Турниры клуба TITAN",vTourn],cap:["Капитанский стол","Клубная серия TITAN",vCap],fsm:["ФСМ турниры TITAN","Турниры клуба в рейтинге ФСМ",vFsm],t10:["TOP-10 TITAN","Итоговый турнир года",vT10],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
 const TOP=["EZY BLACK","Стоников","Градиент","Unicef","007","Dying Devil","Просто Толя","БВ","Телепат","MSR"];
 const TN_W=[[2025,["EZY BLACK","Fade","Dying Devil"]],[2024,["EZY BLACK","Феномен","Стоников"]],[2023,["Арривидерчи","Unicef","Градиент"]]];
 const TN_CAP=[["Mars","5,8"],["Шико","5,3"],["Вторник","4,7"],["Antonio","4,4"],["Тот самый Даня","4,3"],["Дипси","4,0"],["Alana","3,1"],["Чёрная вдова","1,9"],["sukmadik","1,8"],["Tigris","1,7"]];
@@ -950,7 +960,7 @@ const NAVS={tour:[["info","Информация"],["rating","Рейтинг"],["
 function show(){
  let h=location.hash.slice(1),v=h.split("-")[0];if(v=="top10")v="t10";if(!VIEWS[v])v="club";
  const [t,s,f]=VIEWS[v];H.textContent=t;S.textContent=s;V.innerHTML=f();
- const sec=(v=="club"||v=="top10"||v=="map"||v=="tourn"||v=="cap"||v=="fsm"||v=="t10")?"club":"tour";const nv=(v=="cap"||v=="fsm"||v=="t10")?"tourn":v;
+ const sec=(v=="club"||v=="top10"||v=="map"||v=="tourn"||v=="cap"||v=="fsm"||v=="t10")?"club":"tour";const nv=(v=="cap"||v=="fsm"||v=="t10")?"tourn":v=="stars"?"info":v;
  N.firstElementChild.innerHTML=NAVS[sec].map(([k,l])=>`<a href="#${k}" class="${k==nv?"on":""}">${l}</a>`).join("");{const w=N.firstElementChild,o=w.querySelector("a.on");if(o)w.scrollLeft=Math.max(0,o.offsetLeft-(w.clientWidth-o.offsetWidth)/2)}
  document.getElementById("s-club").classList.toggle("on",sec=="club");document.body.classList.toggle("tz",sec=="tour");document.getElementById("s-tour").classList.toggle("on",sec=="tour");
  if(h.includes("-")){const el=document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}}
