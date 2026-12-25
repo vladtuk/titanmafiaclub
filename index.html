@@ -470,6 +470,7 @@ button.slot:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(85,88,255,
 .ci>.ci-l{display:flex;flex-direction:column}.ci>.ci-l .ci-s{flex:1;align-items:center}.ci>.ci-l .ci-s:last-child{border-bottom:0}
 .lg-pts{align-self:stretch}.pts.in{border:0!important;background:none!important;padding:0!important;backdrop-filter:none!important;margin-top:12px!important}.pts.in .pts-h{color:#dfe0ff!important;font-weight:800}
 .rs-im{position:relative;max-width:min(1280px,100%);max-height:92vh}.rs-im img{display:block;max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.rs-im .rs-x{right:6px;top:2px;color:#fff;text-shadow:0 2px 8px #000;z-index:2}
+.lg-rule{margin:18px 0 18px;padding:14px 18px;border-radius:14px;border:1px solid rgba(120,124,255,.35);background:rgba(20,22,80,.45);display:flex;gap:16px;align-items:baseline}.lg-rule>b{flex:none;display:block;font:900 13px/1.6 Montserrat,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;color:#a6a8ff;white-space:nowrap}.lg-rule p{margin:0;color:#dfe0ff;font-size:15px;line-height:1.5}.lg-rule strong{color:#fff}@media(max-width:600px){.lg-rule{flex-direction:column;gap:6px}}
 </style>
 <style id="ny-css">
 #ny-snow{position:fixed;inset:0;pointer-events:none;z-index:59}
@@ -741,7 +742,7 @@ const D={
   {num:1,name:"TITAN LEAGUE QUAL #1",res:[["Стоников",6.4,4],["Просто Толя",6.3,3],["Fade",6.0,2],["ЗагадкА",5.6,1],["Баунти",4.5,1],["Шико",4.1,1],["Кудряшка Сью",3.8,1],["Alana",2.9,1],["Аргентум",2.6,1],["Сол",2.3,1]]},
   {num:2,name:"TITAN LEAGUE QUAL #2",res:[["ЗагадкА",4.9,4],["Сукафрукт",4.8,3],["Elen",4.6,2],["Ультра",4.4,1],["Чёрная вдова",3.7,1],["Сакура",3.3,1],["Murphy",3.0,1],["Богема",2.8,1],["Сол",2.7,1],["Рохан",1.7,1]]},
   {num:3,name:"TITAN LEAGUE QUAL #3",res:[["4ацкий",5.4,4],["Просто Толя",5.3,3],["Аргентум",3.8,2],["sukmadik",3.6,1],["Сол",3.5,1],["Терра",3.4,1],["EZY BLACK",2.4,1],["Слепой Часовщик",2.3,1],["Баунти",1.1,1],["Murphy",-0.2,1]]},
-  {num:4,name:"TITAN LEAGUE QUAL #4",res:[["Сакура",5.9,4],["Ватикан",5.0,3],["Просто Толя",5.0,2],["Аргентум",4.8,1],["Cheena",4.5,1],["Бант.",3.2,1],["Zest",3.1,1],["Вакси",1.9,1],["Realkek",1.7,1],["Ирония",0.6,1]]},
+  {num:4,name:"TITAN LEAGUE QUAL #4",res:[["Сакура",5.9,4],["Ватикан",5.0,3],["Просто Толя",5.0,2],["Аргентум",4.8,1],["Cheena",4.5,1],["Бант",3.2,1],["Zest",3.1,1],["Вакси",1.9,1],["Realkek",1.7,1],["Ирония",0.6,1]]},
   ...Array.from({length:16},(_,i)=>({num:i+5,name:"TITAN LEAGUE QUAL #"+(i+5),res:[]}))
  ],
  cup:[{num:1,name:"TITAN CUP #1",date:"06.01.2027",res:[]}],
@@ -761,14 +762,15 @@ const fd=d=>d?d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear():"";
 const today=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
 function csv(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);R.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 const num=x=>{const v=parseFloat(String(x).replace(/\s/g,"").replace(",","."));return isNaN(v)?0:v};
-function blocks(t,re){const R=csv(t),h=R[0]||[],out=[];h.forEach((v,c)=>{const m=String(v).match(re);if(!m)return;const res=[];for(let r=2;r<R.length;r++){const n=(R[r][c+1]||"").trim();if(n)res.push([n,num(R[r][c+3]),num(R[r][c+2])])}out.push({num:+m[1],name:v.trim(),date:(h[c+1]||"").trim(),res})});return out}
+function blocks(t,re){const R=csv(t),h=R[0]||[],out=[];h.forEach((v,c)=>{const m=String(v).match(re);if(!m)return;const res=[];for(let r=2;r<R.length;r++){const n=(R[r][c+1]||"").trim();if(n)res.push([NICK(n),num(R[r][c+3]),num(R[r][c+2])])}out.push({num:+m[1],name:v.trim(),date:(h[c+1]||"").trim(),res})});return out}
 function sched(t){return csv(t).slice(1).filter(r=>(r[3]||"").trim()).map(r=>({date:r[0].trim(),time:(r[1]||"").trim().slice(0,5),series:(r[2]||"").trim(),name:r[3].trim(),place:(r[4]||"").trim(),link:(r[5]||"").trim()}))}
 
 function dateOf(t){const s=D.sched.find(e=>e.name.toLowerCase()==t.name.toLowerCase());return pd(s?.date)||pd(t.date)}
 function rating(){
  const m={};
- const add=(list,key)=>list.forEach(q=>q.res.forEach(([n,r,p])=>{const k=n.toLowerCase(),x=m[k]||(m[k]={n,lg:0,cp:0,sum:0,st:0,g:0});x[key]+=p;x.sum+=r;x.st++;x.g+=key=="cp"?10:5}));
- add(D.league,"lg");add(D.cup,"cp");
+ // TITAN LEAGUE QUAL: в рейтинг идёт только лучший результат игрока по очкам среди отборов сезона, не сумма
+ const add=(list,key)=>list.forEach(q=>q.res.forEach(([n,r,p])=>{const k=n.toLowerCase(),x=m[k]||(m[k]={n,lg:0,lq:0,cp:0,sum:0,st:0,g:0});if(key=="lq"){if(x.lqr===undefined||p>x.lq||(p==x.lq&&r>x.lqr)){x.lq=p;x.lqr=r}}else{x[key]+=p;x.sum+=r}x.st++;x.g+=key=="cp"?10:5}));
+ add(D.league,"lq");add(D.cup,"cp");Object.values(m).forEach(x=>{x.lg+=x.lq;x.sum+=x.lqr||0});
  return Object.values(m).map(x=>(x.tot=x.lg+x.cp,x)).sort((a,b)=>b.tot-a.tot||b.sum-a.sum);
 }
 const dn=n=>String(n).replace(/^TITAN LEAGUE QUAL\s*#/i,"TITAN LEAGUE #1 · QUAL #");
@@ -800,7 +802,7 @@ function vRating(){
  if(!R.length)return `<p class="mute">Рейтинг появится после первого турнира.</p>`;
  return `<table class="rt"><thead><tr><th class="n">Место</th><th>Ник</th><th class="r g">Игры</th><th class="barc">Очки</th></tr></thead><tbody>${
  R.map((p,i)=>`<tr class="${i<10?"t":""}${i==9&&R.length>10?" cut":""}"><td class="n">${i+1}</td><td>${esc(p.n)}</td><td class="r g">${p.g}</td><td class="barc"><div class="bar"><i style="width:${(p.tot/mx*100).toFixed(1)}%"></i><b>${p.tot}</b></div></td></tr>`).join("")
- }</tbody></table><p class="note">Топ-10 выделен. Очки TITAN LEAGUE и TITAN CUP складываются. Отборочная серия TITAN LEAGUE — 5 игр, TITAN CUP — 10 игр. При равенстве очков выше игрок с большей суммой результатов.</p>`;
+ }</tbody></table><p class="note">Топ-10 выделен. Очки TITAN LEAGUE и TITAN CUP складываются. За отборочные серии TITAN LEAGUE в рейтинг идёт только лучший результат игрока по очкам, а не сумма всех отборов. Отборочная серия TITAN LEAGUE — 5 игр, TITAN CUP — 10 игр. При равенстве очков выше игрок с большей суммой результатов (по TITAN LEAGUE QUAL учитывается результат в лучшей серии).</p>`;
 }
 function resTable(q){return `<table><thead><tr><th class="n">Место</th><th>Ник</th><th class="r">Результат</th><th class="r">Очки</th></tr></thead><tbody>${q.res.map(([n,r,p],i)=>`<tr><td class="n">${i+1}</td><td>${esc(n)}</td><td class="r">${f1(r)}</td><td class="r">${p}</td></tr>`).join("")}</tbody></table>`}
 function vSeries(list,total,pts,label){
@@ -812,7 +814,7 @@ function vSeries(list,total,pts,label){
  if(label!="league"&&P.length)h+=`<h2>Результаты</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(sn(q.name))}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
 if(0)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(sn(q.name))}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
  const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});
- const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:${Math.max(2,x.p/pm*100).toFixed(1)}%"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=cupInfo(`<div class="ci-r cup-r">${CH}${L}</div>`)+h;else if(label=="league"){const fi=h.indexOf('<section class="fin"');h=leagueInfo(L)+h}else h+=`<h2>Очки за места</h2>`+CH;
+ const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:${Math.max(2,x.p/pm*100).toFixed(1)}%"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=cupInfo(`<div class="ci-r cup-r">${CH}${L}</div>`)+h;else if(label=="league"){const fi=h.indexOf('<section class="fin"');h=leagueInfo(L)+`<div class="lg-rule"><b>Очки за отборы</b><p>Если игрок сыграл несколько отборочных серий за сезон TITAN LEAGUE, в рейтинг TITAN TOUR 2027 идут очки только за его <strong>лучший результат</strong> в отборах — они не суммируются. Очки за финал TITAN LEAGUE начисляются дополнительно.</p></div>`+h}else h+=`<h2>Очки за места</h2>`+CH;
  return h;
 }
 function vSchedule(){
