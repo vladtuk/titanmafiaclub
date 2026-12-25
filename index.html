@@ -473,6 +473,18 @@ button.slot:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(85,88,255,
 .lg-rule{margin:18px 0 18px;padding:14px 18px;border-radius:14px;border:1px solid rgba(120,124,255,.35);background:rgba(20,22,80,.45);display:flex;gap:16px;align-items:baseline}.lg-rule>b{flex:none;display:block;font:900 13px/1.6 Montserrat,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;color:#a6a8ff;white-space:nowrap}.lg-rule p{margin:0;color:#dfe0ff;font-size:15px;line-height:1.5}.lg-rule strong{color:#fff}@media(max-width:600px){.lg-rule{flex-direction:column;gap:6px}}
 .slot.nx{border:1.5px solid rgba(140,142,255,.7)!important;background:rgba(60,63,200,.16);box-shadow:inset 0 0 18px rgba(85,88,255,.25);cursor:default}.slot.nx span{color:#c9caff}.slot.nx b{color:#fff}.slot.nx:hover{transform:none}
 .fin-pr{margin-top:18px}.fin-ph{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a6a8ff;font-weight:800;margin-bottom:10px}.fin-ph b{color:#fff;font-size:15px}.fin-seg{display:grid;grid-template-columns:repeat(20,1fr);gap:6px}.fin-seg i{height:10px;border-radius:4px;background:rgba(120,124,255,.16)}.fin-seg i.on{background:linear-gradient(90deg,#5558ff,#a6a8ff);box-shadow:0 0 12px rgba(85,88,255,.55)}.fin-seg i.nx{background:transparent;border:1.5px solid rgba(166,168,255,.8)}
+
+body.pg-cap{--pur:#3b82f6}
+body.pg-cap nav a.on{background:linear-gradient(90deg,#2563eb,#3b82f6)!important;box-shadow:0 4px 18px rgba(59,130,246,.45)!important}
+body.pg-cap .tn-back{color:#6fb1ff!important}
+body.pg-cap .cp-how b{color:#6fb1ff!important}
+body.pg-cap .cp-how{border-color:rgba(59,130,246,.35)}
+body.pg-cap .wrap ol strong,body.pg-cap .wrap ol b{color:#cfe0ff}
+body.pg-fsm{--pur:#8e99aa}
+body.pg-fsm nav a.on{background:linear-gradient(90deg,#6b7585,#9aa5b5)!important;box-shadow:0 4px 18px rgba(170,180,195,.35)!important;color:#fff!important}
+body.pg-fsm .tn-back{color:#c9d1dc!important}
+body.pg-t10 .tn-back{color:#a68cf0!important}
+body.pg-fsm .fs-vk{background:linear-gradient(180deg,#e9edf2,#aeb7c4)!important;color:#141a24!important;box-shadow:0 4px 14px rgba(200,210,225,.25)!important}body.pg-fsm .fs-vk svg,body.pg-fsm .fs-vk *{color:#141a24!important;fill:currentColor}
 </style>
 <style id="ny-css">
 #ny-snow{position:fixed;inset:0;pointer-events:none;z-index:59}
@@ -1009,7 +1021,7 @@ function show(){
  const [t,s,f]=VIEWS[v];H.textContent=t;S.textContent=s;V.innerHTML=f();
  const sec=(v=="club"||v=="top10"||v=="map"||v=="tourn"||v=="cap"||v=="fsm"||v=="t10")?"club":"tour";const nv=(v=="cap"||v=="fsm"||v=="t10")?"tourn":v;
  N.firstElementChild.innerHTML=NAVS[sec].map(([k,l])=>`<a href="#${k}" class="${k==nv?"on":""}">${l}</a>`).join("");{const w=N.firstElementChild,o=w.querySelector("a.on");if(o)w.scrollLeft=Math.max(0,o.offsetLeft-(w.clientWidth-o.offsetWidth)/2)}
- document.getElementById("s-club").classList.toggle("on",sec=="club");document.body.classList.toggle("tz",sec=="tour");document.getElementById("s-tour").classList.toggle("on",sec=="tour");
+ document.getElementById("s-club").classList.toggle("on",sec=="club");document.body.classList.toggle("tz",sec=="tour");["cap","fsm","t10"].forEach(k=>document.body.classList.toggle("pg-"+k,v==k));document.getElementById("s-tour").classList.toggle("on",sec=="tour");
  if(h.includes("-")){const el=document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}}
  document.title=(sec=="club"?t+(v=="club"?"":" · TITAN MAFIA CLUB"):t+(v=="info"?"":" · TITAN TOUR 2027"));
 }
