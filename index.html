@@ -738,7 +738,7 @@ table.ros1{max-width:760px;table-layout:fixed}
 const SHEET="1oqZLKj0mrLKkNT4w_b8p4KtY6hYygmY67HthY5u6qps";
 const U=(s,r)=>"https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(s)+"&range="+r;
 const LEAGUE_PTS=[4,3,2,1,1,1,1,1,1,1];
-const CUP_PTS=[100,80,65,52,41,30,24,18,14,10,7,4,...Array(28).fill(2)];
+const CUP_PTS=[100,86,73,61,50,40,31,23,16,10,5,3,...Array(28).fill(2)];
 const D={
  league:[
   {num:1,name:"TITAN LEAGUE QUAL #1",res:[["Стоников",6.4,4],["Просто Толя",6.3,3],["Fade",6.0,2],["ЗагадкА",5.6,1],["Баунти",4.5,1],["Шико",4.1,1],["Кудряшка Сью",3.8,1],["Alana",2.9,1],["Аргентум",2.6,1],["Сол",2.3,1]]},
@@ -788,7 +788,7 @@ function vStars(){return `<section class="ci"><div class="ci-l"><div class="ci-k
 function cupInfo(chart){return `<section class="ci"><div class="ci-l"><div class="ci-k">TITAN TOUR 2027</div><div class="ci-h">TITAN<br><em>CUP</em></div><div class="ci-d">Однодневный турнир</div><div class="ci-s"><b>10</b><span>игр</span></div><div class="ci-s"><b>40</b><span>игроков</span></div><div class="ci-s"><b class="ci-m">50 000 ₽</b><span>призовой</span></div></div>${chart}</section>`}
 function ptsBox(t,pts,cls){const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});const pm=Math.max(...g.map(x=>x.p));
  return `<div class="pts ${cls||""}"><div class="pts-h">${t}</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:${Math.max(2,x.p/pm*100).toFixed(1)}%"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`}
-const LFIN_PTS=[170,130,100,80,65,50,40,30,22,14,10,6,4,4,4,4,4,4,4,4];
+const LFIN_PTS=[200,172,146,122,100,80,62,46,32,20,10,6,...Array(8).fill(4)];
 function leagueInfo(L){const c=(k,v)=>`<div class="ci-s2"><b${/₽/.test(v)?' class="ci-m"':""}>${v}</b><span>${k}</span></div>`;
  return `<section class="ci"><div class="cup-r"><div class="ci-l"><div class="ci-k">TITAN TOUR 2027</div><div class="ci-h">TITAN<br><em>LEAGUE</em></div><div class="ci-d">Серийный турнир</div>
  <div class="lg2"><div><div class="lg2-h">League Qual</div>${c("серий","20")}${c("игроков","10")}${c("игр","5")}</div><div><div class="lg2-h">League Final</div>${c("игроков","20")}${c("игр","8+8")}${c("призовой","100 000 ₽")}</div></div></div>${L||""}</div>
