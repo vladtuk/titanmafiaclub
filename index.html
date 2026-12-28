@@ -747,6 +747,11 @@ table.ros1{max-width:760px;table-layout:fixed}
 .soon img{width:120px;opacity:.9}
 .soon h2{margin-top:18px}
 @media(max-width:600px){th,td{padding:10px 7px}.n{width:46px}.r{width:58px}table{font-size:15px}th{font-size:12px}.ev{grid-template-columns:68px minmax(0,1fr)}.d b{font-size:24px}}
+.ev.evk{grid-template-columns:84px minmax(0,1fr) auto;cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.ev-r{font-style:normal;font-size:14px;color:#a6a8ff;white-space:nowrap}
+.ev.evk:hover{background:rgba(85,88,255,.10)}
+.ev.evk:focus-visible{outline:2px solid #8c8eff;outline-offset:2px;border-radius:12px}
+@media(max-width:640px){.ev.evk{grid-template-columns:68px minmax(0,1fr) auto;gap:12px}.ev-r{font-size:0}.ev-r::after{content:"›";font-size:26px;line-height:1}}
 </style>
 <main><div class="wrap" id="view"></div></main>
 
@@ -836,10 +841,15 @@ if(0)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q)
  const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=cupInfo(`<div class="ci-r cup-r">${CH}${L}</div>`)+h;else if(label=="league"){const fi=h.indexOf('<section class="fin"');h=leagueInfo(L)+`<div class="lg-rule"><p>Если игрок сыграл несколько отборочных серий за сезон TITAN LEAGUE, в рейтинг TITAN TOUR 2027 идут очки только за его <strong>лучший результат</strong> в отборах — очки за разные отборы не суммируются. Очки за финал TITAN LEAGUE начисляются дополнительно.</p></div>`+h}else h+=`<h2>Очки за места</h2>`+CH;
  return h;
 }
+// Сыгранный турнир из расписания открывает окно с результатами
+function evRes(e){for(const k of ["league","cup"]){const q=D[k].find(x=>x.name.toLowerCase()==e.name.toLowerCase());if(q&&q.res.length)return k+"-"+q.num}return ""}
+function evOpen(t){const [k,n]=t.dataset.ev.split("-");if(k=="league")lqOpen(+n);else location.hash=t.dataset.ev}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-ev]");if(t&&!e.target.closest("a"))evOpen(t)});
+document.addEventListener("keydown",e=>{if(e.key!="Enter"&&e.key!=" ")return;const t=e.target;if(t.matches&&t.matches("[data-ev]")){e.preventDefault();evOpen(t)}});
 function vSchedule(){
  const E=D.sched.map(e=>({...e,d:pd(e.date)})).filter(e=>e.d);
  const up=E.filter(e=>e.d>=today).sort((a,b)=>a.d-b.d),past=E.filter(e=>e.d<today).sort((a,b)=>b.d-a.d);
- const row=(e,p)=>`<div class="ev${p?" past":""}"><div class="d"><b>${e.d.getDate()}</b><span>${MS[e.d.getMonth()]} · ${WD[e.d.getDay()]}</span></div><div>${e.series?`<span class="tag">${esc(e.series)}</span>`:""}<h3>${esc(dn(e.name))}</h3><p>${[fd(e.d),e.time,e.place].filter(Boolean).map(esc).join(" · ")}</p>${e.link&&/^https?:\/\//.test(e.link)?`<p><a href="${esc(e.link)}">Подробнее</a></p>`:""}</div></div>`;
+ const row=(e,p)=>{const o=evRes(e);return `<div class="ev${p?" past":""}${o?" evk":""}"${o?` role="button" tabindex="0" data-ev="${o}" aria-label="${esc(dn(e.name))}: результаты"`:""}><div class="d"><b>${e.d.getDate()}</b><span>${MS[e.d.getMonth()]} · ${WD[e.d.getDay()]}</span></div><div>${e.series?`<span class="tag">${esc(e.series)}</span>`:""}<h3>${esc(dn(e.name))}</h3><p>${[fd(e.d),e.time,e.place].filter(Boolean).map(esc).join(" · ")}</p>${e.link&&/^https?:\/\//.test(e.link)?`<p><a href="${esc(e.link)}">Подробнее</a></p>`:""}</div>${o?`<i class="ev-r">результаты ›</i>`:""}</div>`};
  return `<h2>Ближайшие турниры</h2>`+(up.length?up.map(e=>row(e)).join(""):`<p class="mute">Новые даты скоро появятся.</p>`)+(past.length?`<h2>Прошедшие</h2>`+past.map(e=>row(e,1)).join(""):"");
 }
 const curQ=()=>{const y=today.getFullYear();return y<2027?0:y>2027?3:Math.floor(today.getMonth()/3)};
