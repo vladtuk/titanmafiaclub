@@ -490,6 +490,28 @@ table.rt tbody tr:hover td,
 table.rt tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 #8c8fff}
 body.tz table.rt tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 #6466ff}
 table.ros tbody td:first-child,table.ros thead th:first-child{padding-left:28px!important}
+/* Итоги года: плашка на главной и просмотр карточек */
+.iy{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:20px;width:100%;margin:0 0 34px;padding:30px 34px;border:0;border-radius:22px;overflow:hidden;isolation:isolate;cursor:pointer;text-align:left;text-decoration:none;color:#fff;background:radial-gradient(90% 130% at 85% 45%,#3234c4 0,rgba(50,52,196,0) 70%),linear-gradient(120deg,#0b0c30,#15175a);box-shadow:0 0 0 2px #7a7cff,0 0 34px rgba(110,112,255,.55);animation:iyg 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.iy:hover{transform:translateY(-3px)}.iy:active{transform:scale(.985)}.iy:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.iy::after{content:"";position:absolute;z-index:2;top:-30%;left:-40%;width:22%;height:160%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:iys 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes iyg{50%{box-shadow:0 0 0 2px #b9baff,0 0 58px rgba(130,132,255,.95)}}@keyframes iys{0%,55%{left:-40%}100%{left:130%}}
+.iy-t{font:900 clamp(30px,5.4vw,58px)/.94 Montserrat,"Fira Sans",sans-serif;letter-spacing:-.03em}
+.iy-t b{display:block;font-size:1.9em;line-height:.9;font-weight:900;margin:.06em 0 0 -.03em;background:linear-gradient(115deg,#fff 10%,#a6a8ff 70%,#8284ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.iy-b{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:0 24px;min-height:52px;border-radius:999px;background:#fff;color:#15175a;font:800 17px "Fira Sans",sans-serif}
+.iy-b svg{width:20px;height:20px;animation:iya 1.3s ease-in-out infinite}@keyframes iya{50%{transform:translateX(5px)}}
+.iy img{width:100%;height:auto;display:block}
+@media(max-width:640px){.iy{grid-template-columns:minmax(0,1fr) 40%;gap:6px;padding:22px 14px 22px 20px;margin-bottom:28px}.iy-b{padding:0 18px;min-height:46px;font-size:16px;margin-top:14px;white-space:nowrap}}
+.iv{position:fixed;inset:0;z-index:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;background:#03040f;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.iv-top{display:flex;align-items:center;gap:12px;width:min(100%,calc((100dvh - 150px)*.8))}
+.iv-p{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.iv-p i{height:4px;border-radius:2px;background:rgba(166,168,255,.28);transition:background .25s}.iv-p i.on{background:#fff}
+.iv-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.iv-c{position:relative;width:min(100%,calc((100dvh - 150px)*.8));aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#05061a;cursor:pointer}
+.iv-c img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:ivn .38s cubic-bezier(.2,.8,.3,1)}.iv-c.bk img{animation-name:ivb}
+@keyframes ivn{from{opacity:0;transform:translateX(46px)}}@keyframes ivb{from{opacity:0;transform:translateX(-46px)}}
+.iv-n{display:flex;align-items:center;justify-content:center;gap:18px;color:#c9caff;font:600 16px "Fira Sans",sans-serif;font-variant-numeric:tabular-nums}
+.iv-n button{min-width:120px;min-height:46px;border-radius:999px;border:1px solid rgba(166,168,255,.45);background:transparent;color:#fff;font:700 16px "Fira Sans",sans-serif;cursor:pointer}.iv-n button.go{background:#5558ff;border-color:#5558ff}.iv-n button:disabled{opacity:.3;cursor:default}
+.iv button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.iy,.iy::after,.iy-b svg,.iv-c img{animation:none}}
 </style>
 <style id="ny-css">
 #ny-snow{position:fixed;inset:0;pointer-events:none;z-index:59}
@@ -960,12 +982,32 @@ function closeCard(){document.querySelectorAll(".pc-bg").forEach(x=>x.remove());
 function copyCard(b){const u=location.href;const ok=()=>{b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(ok).catch(()=>{const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();ok()})}
 function openFromHash(){const m=decodeURIComponent(location.hash).match(/^#club-(.+)$/);if(!m||!hasCard(m[1])||document.querySelector(".pc-bg"))return;const p=(D.club||[]).find(r=>r&&nk(r[0])==nk(m[1]));openCard(p?p[0]:m[1])}
 addEventListener("hashchange",()=>setTimeout(openFromHash,60));setTimeout(openFromHash,250);setTimeout(openFromHash,1500);
+/* Итоги года 2026: картинки itogi/1.jpg … itogi/12.jpg, прямая ссылка #itogi */
+const IY_N=["Итоги года 2026","Клуб в цифрах","Личный зачёт","Командный зачёт","Финалы","Номинации","Игрок года по баллам GG","Главная ударная сила","За кого мы играем лучше","Рекорды сезона","Лучшие игроки TITAN 2026 года","Спасибо за сезон"];
+const IY_PL=`<a class="iy" href="#itogi" aria-label="Итоги года 2026: смотреть"><div><div class="iy-t">Итоги года<b>2026</b></div><span class="iy-b">Смотреть<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div><img src="itogi/logo.webp" alt="" width="760" height="696"></a>`;
+let ivI=0,ivPush=false;
+function ivShow(on){let b=document.getElementById("iv");if(!on){if(b){b.remove();document.documentElement.style.overflow=""}return}if(b)return;
+ ivI=0;b=document.createElement("div");b.id="iv";b.className="iv";b.setAttribute("role","dialog");b.setAttribute("aria-modal","true");b.setAttribute("aria-label","Итоги года 2026");
+ b.innerHTML=`<div class="iv-top"><div class="iv-p">${IY_N.map(()=>"<i></i>").join("")}</div><button class="iv-x" aria-label="Закрыть">×</button></div><div class="iv-c"></div><div class="iv-n"><button class="bk">Назад</button><span></span><button class="go"></button></div>`;
+ document.body.appendChild(b);document.documentElement.style.overflow="hidden";
+ let x0=null,sw=0;b.addEventListener("touchstart",e=>{x0=e.touches.length==1?e.touches[0].clientX:null;sw=0},{passive:true});
+ b.addEventListener("touchend",e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45){sw=Date.now();ivGo(d<0?1:-1,1)}},{passive:true});
+ b.onclick=e=>{if(Date.now()-sw<500)return;if(e.target===b||e.target.closest(".iv-x"))return ivClose();if(e.target.closest(".bk"))return ivGo(-1);if(e.target.closest(".go"))return ivGo(1);
+  const c=e.target.closest(".iv-c");if(c&&!c.classList.contains("x")){const r=c.getBoundingClientRect();ivGo(e.clientX-r.left<r.width*.3?-1:1,1)}};
+ ivDraw(0);b.querySelector(".go").focus({preventScroll:true})}
+function ivDraw(d){const b=document.getElementById("iv"),c=b.querySelector(".iv-c"),L=IY_N.length;c.className="iv-c"+(d<0?" bk":"");c.innerHTML=`<img src="itogi/${ivI+1}.jpg" alt="${esc(IY_N[ivI])}" draggable="false">`;
+ b.querySelectorAll(".iv-p i").forEach((e,i)=>e.classList.toggle("on",i<=ivI));b.querySelector(".iv-n span").textContent=(ivI+1)+" / "+L;b.querySelector(".iv-n .bk").disabled=!ivI;b.querySelector(".go").textContent=ivI==L-1?"Закрыть":"Дальше";
+ [1,2].forEach(k=>{if(ivI+k<L)new Image().src=`itogi/${ivI+k+1}.jpg`})}
+function ivGo(d,soft){const n=ivI+d;if(n<0)return;if(n>=IY_N.length){if(!soft)ivClose();return}ivI=n;ivDraw(d)}
+function ivClose(){if(!document.getElementById("iv"))return;if(ivPush){ivPush=false;history.back()}else{history.replaceState(null,"","#club");ivShow(false)}}
+document.addEventListener("click",e=>{if(e.target.closest(".iy"))ivPush=true});
+addEventListener("keydown",e=>{if(!document.getElementById("iv"))return;if(e.key=="Escape")ivClose();else if(e.key=="ArrowRight")ivGo(1,1);else if(e.key=="ArrowLeft")ivGo(-1)});
 function vClub(){
  const q=curQ(),P=D.club.filter(r=>r[0]).map(r=>({n:r[0],q:r.slice(1,5).map(st)}));
  const cnt=k=>P.filter(p=>p.q[q]==k).length,ord={m:0,r:1,"":2};
  const rk=n=>{const t=titlesOf(n);return t.p?0:t.m?1:t.g?2:3};const L=P.slice().sort((a,b)=>{return rk(a.n)-rk(b.n)||a.n.localeCompare(b.n,"ru",{ignorePunctuation:true,sensitivity:"base"})});
  const b=k=>k=="m"?`<span class="bd m">Член клуба</span>`:k=="r"?`<span class="bd r">Резидент</span>`:`<span class="bd o">–</span>`;
- return `<h2>Игроки клуба · 2027</h2>
+ return IY_PL+`<h2>Игроки клуба · 2027</h2>
  <div class="lgd">
   <div class="li"><span class="rg rp">${SVG.crown}</span><span>Президент клуба</span></div>
   <div class="li"><span class="rg rgs">${SYM_G}</span><span>Гроссмейстер</span></div>
@@ -1056,9 +1098,9 @@ function show(){
  document.getElementById("s-club").classList.toggle("on",sec=="club");document.body.classList.toggle("tz",sec=="tour");["cap","fsm","t10"].forEach(k=>document.body.classList.toggle("pg-"+k,v==k));document.getElementById("s-tour").classList.toggle("on",sec=="tour");
  if(h.includes("-")){const el=document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}}
  document.title=(sec=="club"?t+(v=="club"?"":" · TITAN MAFIA CLUB"):t+(v=="info"||v=="rating"?"":" · TITAN TOUR 2027"));
- document.getElementById("ti-b").hidden=!(v=="info"||v=="rating");tiShow(v=="info");
+ document.getElementById("ti-b").hidden=!(v=="info"||v=="rating");tiShow(v=="info");ivShow(h=="itogi");
 }
-addEventListener("hashchange",show);show();
+addEventListener("hashchange",e=>{const o=(e.oldURL||"").split("#")[1]||"",n=location.hash.slice(1);if(n=="itogi"&&(!o||o=="club"))return ivShow(true);if(o=="itogi"&&(!n||n=="club")){ivPush=false;return ivShow(false)}show()});show();
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()});
 Promise.allSettled([get(U("TITAN LEAGUE","A3:DZ60")),get(U("TITAN CUP","A3:DZ80")),get(U("Расписание","A1:F300")),get(U("Статусы","A1:E400")),get(U("Звания","A1:F300"))]).then(([l,c,s,k,z])=>{
  let ch=0;
