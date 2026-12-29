@@ -995,7 +995,7 @@ function vTourn(){
  </div>`}
 const tnBack=`<a class="tn-back" href="#tourn"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Наши турниры</a>`;
 /* Капитанский стол: данные сезона. Добавлять новую серию сюда */
-const CAP={season:9,total:10,nextDate:"4 января",next:"04.01.2027",series:[{n:1,win:"Mars",pts:"5,8",img:"cap/s9e1.jpg",th:"cap/s9e1_t.jpg"},{n:2,win:"Друг",pts:"4,8",img:"cap/s9e2.jpg",th:"cap/s9e2_t.jpg"}]};
+const CAP={season:9,total:10,nextDate:"4 января",next:"04.01.2027",series:[{n:1,win:"Mars",pts:"5,8",img:"cap/s9e1.jpg",th:"cap/s9e1_t.jpg"},{n:2,win:"Друг",pts:"4,8",img:"cap/s9e2.jpg?v=2",th:"cap/s9e2_t.jpg?v=2"}]};
 function vCap(){const S=CAP.series,done=S.length,next=done<CAP.total?done+1:null,capt=done?S[done-1].win:null;
  const seg=Array.from({length:CAP.total},(_,i)=>`<i class="${i<done?"on":i==done?"nx":""}"></i>`).join("");
  const slots=Array.from({length:CAP.total},(_,i)=>{const x=S[i];return x?`<div class="cp-sl on"><span>Серия ${x.n}</span><b>${x.win}</b></div>`:`<div class="cp-sl"><span>Серия ${i+1}</span><b>свободно</b></div>`}).join("");
