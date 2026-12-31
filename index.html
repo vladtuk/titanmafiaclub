@@ -846,7 +846,7 @@ const sn=n=>String(n).replace(/^TITAN LEAGUE QUAL\s*#/i,"QUAL #");
 const played=l=>l.filter(q=>q.res.length);
 
 function ttOver(){
- const T=[["TITAN CUP","Однодневный турнир","8–10","#cup"],["TITAN LEAGUE","Серийный турнир","2–4","#league"]];
+ const T=[["TITAN CUP","Однодневный турнир","7–8","#cup"],["TITAN LEAGUE","Серийный турнир","3–4","#league"]];
  return `<section class="ov"><div class="ov-l">${T.map(([n,d,c,h])=>`<a class="ov-t" href="${h}"><div><b>${n}</b><span>${d}</span></div><div class="ov-c"><b>${c}</b><span>за сезон</span></div><i class="ov-go">›</i></a>`).join("")}</div>
  <div class="ov-m"><svg class="ov-ln" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ovg" x1="0" x2="1"><stop offset="0" stop-color="#6466ff"/><stop offset="1" stop-color="#a6a8ff"/></linearGradient></defs><path d="M0,24 C40,24 30,50 60,50 M0,76 C40,76 30,50 60,50 M60,50 L120,50" fill="none" stroke="url(#ovg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="ov-pill">очки</span></div>
  <div class="ov-f"><div class="ov-k">Итоговый турнир года</div><div class="ov-h">TITAN FINALS</div><div class="ov-n">10</div><div class="ov-k">лучших игроков</div><div class="ov-p">Призовой от 300 000 ₽</div></div></section>`}
