@@ -1146,6 +1146,96 @@ body table.ros.ros1 tr>th:first-child,body table.ros.ros1 tr>td:first-child,body
 @media(min-width:445px) and (max-width:600px){.ny-tg{position:fixed;top:auto;right:14px;bottom:14px}}
 @media(max-width:380px){.rt th.n,.rt td.n{width:52px}.rt th.g,.rt td.g{width:48px!important}.rt th.barc,.rt td.barc{width:74px!important;padding-left:8px}.rt td:nth-child(2){padding-right:2px}.rt th{letter-spacing:.04em}}
 </style>
+<style id="polish">
+/* === Единая сетка и типографика, январь 2027. Структура страниц не меняется: только ширина, столбцы, размеры и отступы. Блок можно удалить целиком, и сайт вернётся к прежнему виду === */
+:root{--w:1120px;--r:16px;--lab:12px}
+/* 1. Одна ширина для всего */
+html body .wrap{max-width:calc(var(--w) + 40px)}
+html body :is(.srch,.lgd,.tn,.rt,.ros1,.t10-tb,.pts,.cp-g,.cp-how,.cp-bar,.cp-next,.cp-sls){max-width:none}
+html body :is(.pl-s,.fs-s,.cp-st,.ii-lead){max-width:72ch}
+html body .note{max-width:104ch;font-size:15px;line-height:1.55}
+.ev10 p{max-width:72ch!important}
+/* 2. Шрифты: одна шкала, без мельчайших подписей и лишней разрядки */
+html body .hero h1{font-size:clamp(32px,4.8vw,56px)!important;letter-spacing:-.02em!important}
+html body :is(h2,.fin h2,.ev10 h2){font-size:clamp(21px,2.5vw,28px)!important;letter-spacing:-.015em!important;text-wrap:balance}
+html body h2:not(:first-child){margin-top:44px}
+html body .hero p{font-size:18px}
+html body :is(th,.pts-h,.fs-hd span,.cp-next span,.cp-ph span,.cp-ph small,.cp-cb span,.cp-how span,.ci-s span,.ci-s2 span,.cup-r .lead span,.ov-c span,.ov-k,.fin-ph,.slot i,.rs-k,.t10-sc span,.t10-pr span,.lg2-h){font-size:var(--lab)!important;letter-spacing:.05em!important;font-weight:600!important;line-height:1.35!important}
+html body :is(.pl-k,.ci-k){font-size:13px;font-weight:800;letter-spacing:.07em}
+html body .pl-go{font-size:13px;font-weight:800;letter-spacing:.05em}
+html body .pl-s{font-size:16px}
+html body .tag{font-size:var(--lab);letter-spacing:.03em;font-weight:600}
+html body .cp-ph b{font-size:15px}
+html body table{font-size:16px;font-variant-numeric:tabular-nums}
+html body :is(.brand,.brand b){color:#fff}
+/* 3. Одинаковые скругления */
+html body :is(.pl,.fin,.ci-l,.pts:not(.in),.ev10,.lgb button,.mp-w){border-radius:var(--r)}
+html body :is(.lgd,.srch,.lead div,.cp-c,.cp-ph,.cp-how>div,.cp-next>div,.slot){border-radius:12px}
+html body .srch{height:48px;margin-bottom:14px}
+body:not(.tz) :is(table.ros,table.mp-t) thead th:first-child{border-radius:12px 0 0 0}
+body:not(.tz) :is(table.ros,table.mp-t) thead th:last-child{border-radius:0 12px 0 0}
+/* 4. Столбцы */
+html body .rt td.g,html body .rt th.g{text-align:center}
+html body table.mp-t{table-layout:fixed}
+html body .mp-t :is(th,td).r{text-align:center}
+@media(min-width:761px){
+  html body table.ros1 tr>:is(th,td):first-child{width:42%!important}
+  html body table.ros1 tr>.rgc{width:22%!important}
+  html body table.ros1 tr>.stc{width:36%!important}
+  html body table.ros1 tr>td{padding-block:9px}
+  html body .rt :is(th,td).n{width:88px}
+  html body .rt th:nth-child(2){width:27%}
+  html body .rt :is(th,td).g{width:13%!important}
+  html body .rt :is(th,td).barc{padding-right:24px}
+  html body .mp-t th:first-child{width:21%}
+  html body .mp-t th.r{width:14%}
+  html body .fs-row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) 170px}
+}
+/* 5. Без пустых мест */
+html body .slots{display:flex;flex-wrap:wrap;gap:10px}
+html body .slot{flex:0 0 calc((100% - 40.5px)/5)}
+html body .slot.nx{flex-grow:1}
+html body .cp-c:not(.on){aspect-ratio:auto;display:grid;min-height:132px}
+body.tz .ci-r:has(>.ci-rh){align-self:stretch;align-content:center;padding:24px;border:1px solid rgba(120,124,255,.22);border-radius:var(--r);background:rgba(10,12,40,.75)}
+body.tz .ci-r>.ci-rh{margin:0}
+html body .pts-r{padding:3px 0!important}
+html body :is(.pts-l,.pts-b b){font-size:13px!important}
+html body .pts-b i{height:10px!important}
+/* 6. Отклик и клавиатура */
+html body :is(a,button,summary):focus-visible{outline:3px solid #a6a8ff;outline-offset:3px}
+html body :is(a.pl,.ov-t,.lgb button,button.slot):active{transform:scale(.985)}
+html body :is(a,button){touch-action:manipulation}
+@media(max-width:760px){
+  html body .slot{flex-basis:calc((100% - 10.5px)/2)}
+}
+@media(max-width:600px){
+  html body main{padding-top:24px}
+  html body .hero h1{font-size:clamp(28px,8.4vw,36px)!important}
+  html body .sec{width:100%}
+  html body .sec a{flex:1;justify-content:center;padding-inline:6px}
+  html body nav .wrap{gap:2px}
+  html body nav a{padding-inline:11px}
+  html body .lgd{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+  html body table{font-size:15px}
+  html body .rt th{letter-spacing:.01em!important;font-size:11.5px!important}
+  html body .rt :is(th,td){padding-inline:6px}
+  html body .rt :is(th,td).n{width:52px}
+  html body .rt :is(th,td).g{width:46px!important}
+  html body .rt :is(th,td).barc{width:104px!important;padding-left:8px}
+  html body .ev h3{font-size:15px;letter-spacing:-.01em}
+  html body .cp-c:not(.on){min-height:104px}
+  /* карта побед: имена под городом, а не узким столбцом */
+  html body table.mp-t,html body .mp-t tbody{display:block}
+  html body .mp-t thead{display:none}
+  html body .mp-t tbody{border-top:2px solid var(--pur)}
+  html body .mp-t tr.mp-r{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 4px;border-bottom:1px solid var(--line)}
+  html body .mp-t tr.mp-r>td{padding:0;border:0;background:none;width:auto}
+  html body .mp-t tr.mp-r>td.r{font-weight:700;color:var(--pur2);font-size:17px}
+  html body .mp-t tr.mp-r>td.mute{grid-column:1/-1;margin-top:4px;font-size:14.5px}
+}
+@media(min-width:761px){html body .ros1 .stw{display:inline-grid;grid-template-columns:118px auto;align-items:center;gap:16px;margin:0}html body .ros1 .stw .qd{margin:0}}
+@media(max-width:380px){html body .rt td:nth-child(2){white-space:normal;line-height:1.2}html body .rt :is(th,td).barc{width:84px!important}}
+</style>
 <script id="ny-js">(function(){
 const HAT="<svg viewBox=\"0 0 64 52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C54 14 48 14 44 18 C40 24 42 32 46 40 Z\" fill=\"#d8283a\"/><path d=\"M14 30 C20 20 30 12 42 10\" stroke=\"#ff5a6a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"2\" y=\"36\" width=\"50\" height=\"12\" rx=\"6\" fill=\"#fff\"/><circle cx=\"60\" cy=\"20\" r=\"5.5\" fill=\"#fff\"/></svg>";
 /* snow */
