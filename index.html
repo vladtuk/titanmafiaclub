@@ -860,7 +860,7 @@ let cnT="info";
 function cupNext(){const c=CUPN,q=D.cup.find(x=>x.num==c.num);if(q&&q.res.length)return "";
  const roster=`<ol class="cn-r">${c.players.map((x,i)=>`<li><i>${i+1}</i><b>${esc(x)}</b></li>`).join("")}</ol>`,jud=`<ul class="cn-r cn-ju">${c.judges.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>`;
  const row=([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
- const H=`<div class="cn-h"><h2>TITAN CUP #${c.num}</h2><p class="cn-d">${c.day}</p><p class="cn-d">${c.start}</p><p class="cn-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>${c.place}</b>, ${c.addr}</span></p></div>`;
+ const H=`<div class="cn-h"><h2>TITAN CUP #${c.num}</h2><p class="cn-d"><span>${c.day}</span> <span>${c.start}</span></p><p class="cn-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>${c.place}</b>, ${c.addr}</span></p></div>`;
  const I=`<div class="cn-g"><div><h3>Как пройдёт</h3><dl>${[...c.times,...c.facts].map(row).join("")}</dl></div><div><h3>Призовой фонд</h3><p class="cn-m">${c.fund}</p><dl>${c.prizes.map(row).join("")}</dl></div></div>`;
  const T=[["info","Информация",I],["players",`Состав<i>${c.players.length}</i>`,roster],["judges","Судьи",jud]];
  return `<section class="fin cn">${H}<div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section>`}
@@ -1269,8 +1269,8 @@ html body .cn{margin:0;--ln:rgba(150,154,255,.22);overflow:hidden}
 .cn-r b{font-size:20px;line-height:1.25;color:#fff;overflow-wrap:anywhere}
 .cn-ju{columns:1}.cn-ju b{font-size:24px}
 .cn-h{margin:-22px -22px 10px;padding:26px 30px 28px;background:radial-gradient(120% 130% at 100% 0,#8a6bff 0,#4b4dea 42%,#23247e 100%)}
-html body .cn h2{margin:0 0 14px;color:#fff}
-.cn-d{font:900 clamp(50px,11vw,116px)/1.02 Montserrat,"Fira Sans",sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff;white-space:nowrap}
+html body .cn h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,3.4vw,38px)!important}
+.cn-d{display:flex;flex-wrap:wrap;gap:0 .45em;font:900 clamp(30px,4.4vw,50px)/1.1 Montserrat,"Fira Sans",sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .cn .cn-a{display:flex;gap:10px;margin-top:18px;font-size:18px;line-height:1.4;color:#fff}
 .cn-a svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .cn-g{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
