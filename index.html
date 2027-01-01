@@ -851,17 +851,17 @@ function ttOver(){
  <div class="ov-m"><svg class="ov-ln" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ovg" x1="0" x2="1"><stop offset="0" stop-color="#6466ff"/><stop offset="1" stop-color="#a6a8ff"/></linearGradient></defs><path d="M0,24 C40,24 30,50 60,50 M0,76 C40,76 30,50 60,50 M60,50 L120,50" fill="none" stroke="url(#ovg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="ov-pill">очки</span></div>
  <div class="ov-f"><div class="ov-k">Итоговый турнир года</div><div class="ov-h">TITAN FINALS</div><div class="ov-n">10</div><div class="ov-k">лучших игроков</div><div class="ov-p">Призовой от 300 000 ₽</div></div></section>`}
 // Ближайший TITAN CUP: блок с вкладками над общей информацией. Пропадает сам, когда в таблице появятся результаты турнира
-const CUPN={num:1,date:"06.01.2027",day:"6 января",wd:"среда",place:"ППК",
- facts:[["10:45","сбор"],["11:00","старт игр"],["10","игр"],["4","стола"]],
- fund:"50 000 ₽",prizes:[["1 место","22 000 ₽"],["2 место","13 000 ₽"],["3 место","8 000 ₽"],["MVP","7 000 ₽"]],
+const CUPN={num:1,date:"06.01.2027",day:"6 января",wd:"среда",start:"11:00",place:"ППК",addr:"Москва, Денисовский переулок, 30, строение 1",
+ times:[["Сбор","10:45"],["Старт игр","11:00"]],facts:[["10","игр"],["40","игроков"]],food:["Напитки","Закуски","Горячая пицца"],
+ fund:"50 000 ₽",prizes:[["1 место","23 000 ₽"],["2 место","14 000 ₽"],["3 место","10 000 ₽"],["MVP","3 000 ₽"]],
  players:["Амарена","Хола","Shade","Марфа","Кабанус","Телепат","Богема","Студент","Мираж","Градиент","Баунти","Ультра","Неон","Король Лев","Вторник","ЗагадкА","Один","Черная Вдова","Cheena","День","Bonk","Mur","Kuroedik","Борец","Чаплин"],
  judges:["Настасья Филипповна","Козерог","VENDETTA"]};
 let cnT="info";
 function cupNext(){const c=CUPN,q=D.cup.find(x=>x.num==c.num);if(q&&q.res.length)return "";
  const li=(a,n)=>`<ol class="cn-l${n?"":" cn-j"}">${a.map((x,i)=>`<li>${n?`<i>${i+1}</i>`:""}<b>${esc(x)}</b></li>`).join("")}</ol>`;
- const T=[["info","Информация",`<div class="cn-f">${c.facts.map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><div class="cn-p"><div class="cn-ph"><span>Призовой фонд</span><b>${c.fund}</b></div>${c.prizes.map(([k,v])=>`<div class="cn-pr"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`],
+ const T=[["info","Информация",`<div class="cn-f"><div class="cn-tm">${c.times.map(([k,v])=>`<p><span>${k}</span><b>${v}</b></p>`).join("")}</div>${c.facts.map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><div class="cn-p"><div class="cn-ph"><span>Призовой фонд</span><b>${c.fund}</b></div>${c.prizes.map(([k,v])=>`<div class="cn-pr"><span>${k}</span><b>${v}</b></div>`).join("")}</div><div class="cn-e"><span>Вас ждут, всё включено</span><ul>${c.food.map(x=>`<li>${x}</li>`).join("")}</ul></div>`],
   ["players",`Состав<i>${c.players.length}</i>`,li(c.players,1)],["judges","Судьи",li(c.judges)]];
- return `<section class="fin cn"><h2>TITAN CUP #${c.num}</h2><p class="mute">${c.day}, ${c.wd} · ${c.place}</p><div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section>`}
+ return `<section class="fin cn"><h2>TITAN CUP #${c.num}</h2><div class="cn-d"><div><b>${c.day}</b><span>${c.wd}</span></div><div><b>${c.start}</b><span>старт игр</span></div></div><p class="cn-a"><b>${c.place}</b> (${c.addr})</p><div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section>`}
 function cnGo(k,f){cnT=k;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cn]");if(b)cnGo(b.dataset.cn)});
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-cn]"),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;const a=[...document.querySelectorAll("[data-cn]")];cnGo(a[(a.indexOf(b)+d+a.length)%a.length].dataset.cn,1)});
@@ -1257,7 +1257,17 @@ html body .cn{margin:0 0 16px}
 .cn-t button:focus-visible{outline:2px solid #a6a8ff;outline-offset:2px}
 .cn-t button[aria-selected=true]{background:linear-gradient(90deg,#4f52ff,#7f82ff);border-color:transparent;color:#fff}
 .cn-t i{font-style:normal;margin-left:7px;opacity:.75}
-.cn-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cn-d{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px}
+.cn-d>div{display:flex;align-items:baseline;gap:12px;padding:14px 22px;border-radius:12px;background:linear-gradient(135deg,#4f52ff,#6f5fe0)}
+.cn-d b{font:900 clamp(30px,4.6vw,48px)/1.05 Montserrat,"Fira Sans",sans-serif;color:#fff;white-space:nowrap}
+.cn-d span{font-size:17px;font-weight:600;color:#fff}
+.cn-a{margin:0 0 18px;font-size:17px;line-height:1.4;color:#dfe0ff}.cn-a b{color:#fff}
+.cn-f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.cn-f .cn-tm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px}
+.cn-tm p{display:flex;align-items:baseline;gap:10px;margin:0}
+.cn-e{margin-top:20px}.cn-e>span{font-size:16px;font-weight:600;color:#b9bbe8}
+.cn-e ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.cn-e li{padding:11px 16px;border:1px solid rgba(120,124,255,.2);border-radius:12px;background:rgba(255,255,255,.03);color:#fff;font-size:16px;font-weight:700}
 .cn-f>div,.cn-pr,.cn-l li{border:1px solid rgba(120,124,255,.2);border-radius:12px;background:rgba(255,255,255,.03)}
 .cn-f>div{padding:14px 16px}
 .cn-f b{display:block;font:900 30px/1.1 Montserrat,"Fira Sans",sans-serif;color:#fff}
@@ -1274,7 +1284,7 @@ html body .cn{margin:0 0 16px}
 .cn-l b{min-width:0;color:#fff;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .cn-j{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.cn-l:not(.cn-j){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.cn-f,.cn-p,.cn-l:not(.cn-j){grid-template-columns:repeat(2,minmax(0,1fr))}.cn-j{grid-template-columns:1fr}.cn-t{gap:6px}.cn-t button{flex:1 1 auto;padding:11px 8px;font-size:14px}.cn-l li{padding:10px 11px;gap:6px}.cn-l b{font-size:15px}}
+@media(max-width:600px){.cn-d{gap:8px}.cn-d>div{flex:1 1 auto;flex-direction:column;gap:2px;padding:12px 14px}.cn-d span{font-size:15px}.cn-a{font-size:16px}.cn-f .cn-tm{grid-column:1/-1;flex-direction:column;align-items:stretch}.cn-tm p{justify-content:space-between}.cn-e li{padding:10px 12px;font-size:15px}.cn-f,.cn-p,.cn-l:not(.cn-j){grid-template-columns:repeat(2,minmax(0,1fr))}.cn-j{grid-template-columns:1fr}.cn-t{gap:6px}.cn-t button{flex:1 1 auto;padding:11px 8px;font-size:14px}.cn-l li{padding:10px 11px;gap:6px}.cn-l b{font-size:15px}}
 </style>
 <script id="ny-js">(function(){
 const HAT="<svg viewBox=\"0 0 64 52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C54 14 48 14 44 18 C40 24 42 32 46 40 Z\" fill=\"#d8283a\"/><path d=\"M14 30 C20 20 30 12 42 10\" stroke=\"#ff5a6a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"2\" y=\"36\" width=\"50\" height=\"12\" rx=\"6\" fill=\"#fff\"/><circle cx=\"60\" cy=\"20\" r=\"5.5\" fill=\"#fff\"/></svg>";
