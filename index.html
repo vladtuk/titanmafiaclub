@@ -850,6 +850,21 @@ function ttOver(){
  return `<section class="ov"><div class="ov-l">${T.map(([n,d,c,h])=>`<a class="ov-t" href="${h}"><div><b>${n}</b><span>${d}</span></div><div class="ov-c"><b>${c}</b><span>за сезон</span></div><i class="ov-go">›</i></a>`).join("")}</div>
  <div class="ov-m"><svg class="ov-ln" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ovg" x1="0" x2="1"><stop offset="0" stop-color="#6466ff"/><stop offset="1" stop-color="#a6a8ff"/></linearGradient></defs><path d="M0,24 C40,24 30,50 60,50 M0,76 C40,76 30,50 60,50 M60,50 L120,50" fill="none" stroke="url(#ovg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="ov-pill">очки</span></div>
  <div class="ov-f"><div class="ov-k">Итоговый турнир года</div><div class="ov-h">TITAN FINALS</div><div class="ov-n">10</div><div class="ov-k">лучших игроков</div><div class="ov-p">Призовой от 300 000 ₽</div></div></section>`}
+// Ближайший TITAN CUP: блок с вкладками над общей информацией. Пропадает сам, когда в таблице появятся результаты турнира
+const CUPN={num:1,date:"06.01.2027",day:"6 января",wd:"среда",place:"ППК",
+ facts:[["10:45","сбор"],["11:00","старт игр"],["10","игр"],["4","стола"]],
+ fund:"50 000 ₽",prizes:[["1 место","22 000 ₽"],["2 место","13 000 ₽"],["3 место","8 000 ₽"],["MVP","7 000 ₽"]],
+ players:["Амарена","Хола","Shade","Марфа","Кабанус","Телепат","Богема","Студент","Мираж","Градиент","Баунти","Ультра","Неон","Король Лев","Вторник","ЗагадкА","Один","Черная Вдова","Cheena","День","Bonk","Mur","Kuroedik","Борец","Чаплин"],
+ judges:["Настасья Филипповна","Козерог","VENDETTA"]};
+let cnT="info";
+function cupNext(){const c=CUPN,q=D.cup.find(x=>x.num==c.num);if(q&&q.res.length)return "";
+ const li=(a,n)=>`<ol class="cn-l${n?"":" cn-j"}">${a.map((x,i)=>`<li>${n?`<i>${i+1}</i>`:""}<b>${esc(x)}</b></li>`).join("")}</ol>`;
+ const T=[["info","Информация",`<div class="cn-f">${c.facts.map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><div class="cn-p"><div class="cn-ph"><span>Призовой фонд</span><b>${c.fund}</b></div>${c.prizes.map(([k,v])=>`<div class="cn-pr"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`],
+  ["players",`Состав<i>${c.players.length}</i>`,li(c.players,1)],["judges","Судьи",li(c.judges)]];
+ return `<section class="fin cn"><h2>TITAN CUP #${c.num}</h2><p class="mute">${c.day}, ${c.wd} · ${c.place}</p><div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section>`}
+function cnGo(k,f){cnT=k;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cn]");if(b)cnGo(b.dataset.cn)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-cn]"),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;const a=[...document.querySelectorAll("[data-cn]")];cnGo(a[(a.indexOf(b)+d+a.length)%a.length].dataset.cn,1)});
 function cupInfo(chart){return `<section class="ci"><div class="ci-l"><div class="ci-k">TITAN TOUR 2027</div><div class="ci-h">TITAN<br><em>CUP</em></div><div class="ci-d">Однодневный турнир</div><div class="ci-s"><b>10</b><span>игр</span></div><div class="ci-s"><b>40</b><span>игроков</span></div><div class="ci-s"><b class="ci-m">50 000 ₽</b><span>призовой</span></div></div>${chart}</section>`}
 function ptsBox(t,pts,cls){const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});const pm=Math.max(...g.map(x=>x.p));
  return `<div class="pts ${cls||""}"><div class="pts-h">${t}</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`}
@@ -886,7 +901,7 @@ function vSeries(list,total,pts,label){
  if(label!="league"&&P.length)h+=`<h2>Результаты</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(sn(q.name))}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
 if(0)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(sn(q.name))}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
  const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});
- const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=cupInfo(`<div class="ci-r cup-r">${CH}${L}</div>`)+h;else if(label=="league"){h=lgBtns()+h}else h+=`<h2>Очки за места</h2>`+CH;
+ const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=cupNext()+cupInfo(`<div class="ci-r cup-r">${CH}${L}</div>`)+h;else if(label=="league"){h=lgBtns()+h}else h+=`<h2>Очки за места</h2>`+CH;
  return h;
 }
 // Сыгранный турнир из расписания открывает окно с результатами
@@ -1233,6 +1248,33 @@ html body :is(a,button){touch-action:manipulation}
 }
 @media(min-width:761px){html body .ros1 .stw{display:inline-grid;grid-template-columns:118px auto;align-items:center;gap:16px;margin:0}html body .ros1 .stw .qd{margin:0}}
 @media(max-width:380px){html body .rt td:nth-child(2){white-space:normal;line-height:1.2}html body .rt :is(th,td).barc{width:84px!important}}
+</style>
+<style id="cup-next">
+html body .cn{margin:0 0 16px}
+.cn-t{display:flex;gap:8px;margin:0 0 16px}
+.cn-t button{border:1px solid rgba(120,124,255,.35);background:transparent;color:#c9caff;font:700 15px/1.2 "Fira Sans",sans-serif;padding:11px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.cn-t button:hover{border-color:#a6a8ff;color:#fff}
+.cn-t button:focus-visible{outline:2px solid #a6a8ff;outline-offset:2px}
+.cn-t button[aria-selected=true]{background:linear-gradient(90deg,#4f52ff,#7f82ff);border-color:transparent;color:#fff}
+.cn-t i{font-style:normal;margin-left:7px;opacity:.75}
+.cn-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cn-f>div,.cn-pr,.cn-l li{border:1px solid rgba(120,124,255,.2);border-radius:12px;background:rgba(255,255,255,.03)}
+.cn-f>div{padding:14px 16px}
+.cn-f b{display:block;font:900 30px/1.1 Montserrat,"Fira Sans",sans-serif;color:#fff}
+.cn-f span,.cn-ph span,.cn-pr span{font-size:13px;font-weight:600;color:#b9bbe8}
+.cn-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.cn-ph{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+.cn-ph span{font-size:16px}
+.cn-ph b{font:900 26px/1.1 Montserrat,"Fira Sans",sans-serif;color:#a6a8ff;white-space:nowrap}
+.cn-pr{padding:12px 16px}
+.cn-pr b{display:block;margin-top:2px;font:900 21px/1.2 Montserrat,"Fira Sans",sans-serif;color:#fff;white-space:nowrap}
+.cn-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cn-l li{display:flex;align-items:center;gap:10px;padding:11px 14px;min-width:0}
+.cn-l i{flex:none;width:20px;font-style:normal;font-size:13px;color:#8f92c4;font-variant-numeric:tabular-nums}
+.cn-l b{min-width:0;color:#fff;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.cn-j{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.cn-l:not(.cn-j){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cn-f,.cn-p,.cn-l:not(.cn-j){grid-template-columns:repeat(2,minmax(0,1fr))}.cn-j{grid-template-columns:1fr}.cn-t{gap:6px}.cn-t button{flex:1 1 auto;padding:11px 8px;font-size:14px}.cn-l li{padding:10px 11px;gap:6px}.cn-l b{font-size:15px}}
 </style>
 <script id="ny-js">(function(){
 const HAT="<svg viewBox=\"0 0 64 52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C54 14 48 14 44 18 C40 24 42 32 46 40 Z\" fill=\"#d8283a\"/><path d=\"M14 30 C20 20 30 12 42 10\" stroke=\"#ff5a6a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"2\" y=\"36\" width=\"50\" height=\"12\" rx=\"6\" fill=\"#fff\"/><circle cx=\"60\" cy=\"20\" r=\"5.5\" fill=\"#fff\"/></svg>";
