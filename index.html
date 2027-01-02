@@ -878,7 +878,9 @@ function cupPage(a){const c=CUPS.find(x=>x.num==a.n),q=cupRes(c);
  cnT=a.k||(q?"results":"info");
  return `<div class="cn-w" style="scroll-margin-top:16px"><a class="tn-back cn-bk" href="#cup"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</a><section class="fin cn" data-cup="${c.num}">${H}<div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section></div>`}
 function vCup(){const a=cnHash();return a?cupPage(a):lgBtns(1)+cupList()}
-function cnGo(k,f){cnT=k;history.replaceState(null,"","#cup-"+document.querySelector(".cn").dataset.cup+"-"+k);cnS=location.hash;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
+// Короткая вкладка не должна укорачивать страницу под текущей прокруткой, иначе браузер дёргает её вверх. Держим ровно столько высоты, сколько нужно (100 запас на панели браузера в телефоне)
+function cnHold(){const w=document.querySelector(".cn-w");w.style.minHeight=w.offsetHeight+"px";return ()=>{w.style.minHeight=Math.min(parseFloat(w.style.minHeight),Math.max(innerHeight,innerHeight+100-w.getBoundingClientRect().top))+"px"}}
+function cnGo(k,f){const fit=cnHold();cnT=k;history.replaceState(null,"","#cup-"+document.querySelector(".cn").dataset.cup+"-"+k);cnS=location.hash;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus({preventScroll:true})});fit()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cn]");if(b)cnGo(b.dataset.cn)});
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-cn]"),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;const a=[...document.querySelectorAll("[data-cn]")];cnGo(a[(a.indexOf(b)+d+a.length)%a.length].dataset.cn,1)});
 function ptsBox(t,pts,cls){const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});const pm=Math.max(...g.map(x=>x.p));
@@ -1296,6 +1298,7 @@ html body .cl-p h2{margin:0 0 8px;color:#fff;font-size:clamp(25px,2.9vw,32px)!im
 html body .cl-p .cn-d{font-size:clamp(22px,2.5vw,28px);letter-spacing:-.01em}
 html body .cl-p .cl-a{margin-top:10px;color:#fff;font-size:18px;font-weight:600}
 html body .cn-bk{gap:6px;margin:0 0 12px;padding:10px 18px 10px 12px;border:1px solid rgba(120,124,255,.45);border-radius:12px;background:rgba(12,14,44,.82);color:#fff;font-size:17px}
+.cn-w{min-height:100vh;min-height:100svh}
 .cn .cn-e{padding:14px 0 10px;font-size:20px;color:#dfe0ff}
 html body .cn{margin:0;scroll-margin-top:12px;--ln:rgba(150,154,255,.22);overflow:hidden}
 .cn p,.cn dl,.cn dd{margin:0}
