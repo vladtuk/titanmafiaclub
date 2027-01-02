@@ -855,25 +855,27 @@ const CUPB={start:"11:00",place:"ППК",addr:"Москва, Денисовск�
  times:[["Сбор игроков, напитки, закуски","10:45"],["Старт игр","11:00"],["Горячая пицца","~ 17:00"],["Подведение итогов","~ 23:00"]],
  prizes:[["Общая сумма","50 000 ₽"],["1 место","23 000 ₽"],["2 место","14 000 ₽"],["3 место","10 000 ₽"],["MVP","3 000 ₽"]],players:[],judges:[]};
 const CUPS=[
- {...CUPB,num:1,day:"6 января",
+ {...CUPB,num:1,date:"06.01.2027",day:"6 января",
   players:["Амарена","Хола","Shade","Марфа","Кабанус","Телепат","Богема","Студент","Мираж","Градиент","Баунти","Ультра","Неон","Король Лев","Вторник","ЗагадкА","Один","Черная Вдова","Cheena","День","Bonk","Mur","Kuroedik","Борец","Чаплин","Пятница","smd","Чернокнижник","Сол","007","Аргентум","Kev"],
   judges:["Настасья Филипповна","Козерог","VENDETTA"]},
- {...CUPB,num:2,day:"23 января"}];
+ {...CUPB,num:2,date:"23.01.2027",day:"23 января"}];
 // Адреса вкладок: #cup-1-info, #cup-1-players, #cup-1-judges, #cup-1-results. Без номера (#cup-players) открывается TITAN CUP #1: эти ссылки уже разосланы
 let cnT="info",cnS="";
 const cnHash=()=>{const m=location.hash.match(/^#cup-(?:(\d+)(?:-(info|players|judges|results))?|(info|players|judges))$/);return m&&CUPS.some(c=>c.num==(m[1]||1))?{n:+(m[1]||1),k:m[2]||m[3]}:null};
 const cupRes=c=>{const q=D.cup.find(x=>x.num==c.num);return q&&q.res.length?q:null};
 const cnHead=c=>`<h2>TITAN CUP #${c.num}</h2><p class="cn-d"><span>${c.day}</span> <span>${c.start}</span></p>`;
-function cupList(){return `<div class="cl">${CUPS.map(c=>{const q=cupRes(c);return `<a class="cl-p" href="#cup-${c.num}"><div>${cnHead(c)}<p class="cl-a">${q?`Победитель ${esc(q.res[0][0])}`:c.place}</p></div>${TN_ARR}</a>`}).join("")}</div>`}
+// Прошедший: есть результаты или дата уже прошла. Ближайший: первый из непрошедших
+const cupPast=c=>!!cupRes(c)||pd(c.date)<today;
+function cupList(){const nx=CUPS.filter(c=>!cupPast(c)).sort((a,b)=>pd(a.date)-pd(b.date))[0];
+ return `<div class="cl">${CUPS.map(c=>{const q=cupRes(c),past=cupPast(c);return `<a class="cl-p${past?" cl-old":c==nx?" cl-nx":""}" href="#cup-${c.num}"><div>${c==nx?`<span class="cl-b">Ближайший</span>`:""}${cnHead(c)}<p class="cl-a">${q?`Победитель ${esc(q.res[0][0])}`:past?"Турнир прошёл":c.place}</p></div>${TN_ARR}</a>`}).join("")}</div>`}
 function cupPage(a){const c=CUPS.find(x=>x.num==a.n),q=cupRes(c);
  const soon=t=>`<p class="cn-e">${t}</p>`;
  const roster=c.players.length?`<ol class="cn-r">${c.players.map((x,i)=>`<li><i>${i+1}</i><b>${esc(x)}</b></li>`).join("")}</ol>`:soon("Состав появится позже."),jud=c.judges.length?`<ul class="cn-r cn-ju">${c.judges.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>`:soon("Судьи появятся позже.");
  const row=([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
  const H=`<div class="cn-h">${cnHead(c)}<p class="cn-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>${c.place}</b>, ${c.addr}</span></p></div>`;
  const I=`<div class="cn-g"><div><h3>Как пройдёт</h3><dl>${c.times.map(row).join("")}</dl></div><div><h3>Призовой фонд</h3><dl>${c.prizes.map(row).join("")}</dl></div></div>`;
- const T=[["info","Информация",I],["players",`Состав${c.players.length?`<i>${c.players.length}</i>`:""}`,roster],["judges","Судьи",jud]];
- if(q)T.unshift(["results","Результаты",resTable(q)]);
- cnT=T.some(t=>t[0]==a.k)?a.k:T[0][0];
+ const T=[["info","Информация",I],["players",`Состав${c.players.length?`<i>${c.players.length}</i>`:""}`,roster],["judges","Судьи",jud],["results","Результаты",q?resTable(q):soon("Итоговая таблица появится после турнира.")]];
+ cnT=a.k||(q?"results":"info");
  return `<div class="cn-w" style="scroll-margin-top:16px"><a class="tn-back cn-bk" href="#cup"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</a><section class="fin cn" data-cup="${c.num}">${H}<div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section></div>`}
 function vCup(){const a=cnHash();return a?cupPage(a):lgBtns(1)+cupList()}
 function cnGo(k,f){cnT=k;history.replaceState(null,"","#cup-"+document.querySelector(".cn").dataset.cup+"-"+k);cnS=location.hash;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
@@ -1268,8 +1270,12 @@ html body :is(a,button){touch-action:manipulation}
 </style>
 <style id="cup-next">
 .cu2{grid-template-columns:1fr!important}
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cl{margin-top:24px;align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .cl-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 26px;border-radius:16px;color:#fff;text-decoration:none;background:radial-gradient(120% 130% at 100% 0,#8a6bff 0,#4b4dea 42%,#23247e 100%);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.cl-nx{box-shadow:0 0 0 3px #04040d,0 0 0 6px #fff,0 0 34px rgba(138,107,255,.65)}
+.cl-b{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:#fff;color:#2b2c9c;font-size:15px;font-weight:700;line-height:1.3}
+.cl-old{background:#12132f;box-shadow:inset 0 0 0 1px rgba(150,154,255,.22)}
+html body .cl-old :is(h2,.cn-d,.cl-a){color:#a9abd6!important}.cl-old>svg{color:#8f92c4}
 .cl-p:active{transform:scale(.98)}
 .cl-p:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.cl-p:hover{transform:translateY(-2px)}}
@@ -1301,8 +1307,9 @@ html body .cn h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,3.4vw,38px)!imp
 .cn dl>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln)}
 .cn dl>div:last-child{border:0}
 .cn dt{font-size:20px;line-height:1.3;color:#dfe0ff}.cn dd{font:800 26px/1.15 Montserrat,"Fira Sans",sans-serif;color:#fff;white-space:nowrap}
-@media(max-width:760px){.cn-g{grid-template-columns:minmax(0,1fr)}.cn dt{font-size:18px}.cn dd{font-size:24px}.cn dd{flex:none}.cn-r{columns:2;column-gap:20px}.cn-ju{columns:1}.cl{grid-template-columns:minmax(0,1fr)}.cl-p{padding:22px 20px}.cn-t{gap:22px;justify-content:space-between;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.cn-t button{font-size:18px;flex:none}.cn-r{column-gap:10px!important}.cn-r li{gap:4px}.cn-r i{width:21px}.cn-r b{font-size:17px}.cn-ju b{font-size:22px}.cn-h{padding:24px 20px}}
-@media(max-width:379px){.cn dt{font-size:16px}.cn dd{font-size:23px}.cn dl>div{gap:6px}.cn-t{gap:12px}.cn-r b{font-size:15px}.cn-ju b{font-size:22px}}
+@media(max-width:760px){.cn-g{grid-template-columns:minmax(0,1fr)}.cn dt{font-size:18px}.cn dd{font-size:24px}.cn dd{flex:none}.cn-r{columns:2;column-gap:20px}.cn-ju{columns:1}.cl{grid-template-columns:minmax(0,1fr)}.cl-p{padding:22px 20px}.cn-t{gap:0;justify-content:space-between;margin-inline:-8px}.cn-t button{font-size:16.5px;flex:none}.cn-r{column-gap:10px!important}.cn-r li{gap:4px}.cn-r i{width:21px}.cn-r b{font-size:17px}.cn-ju b{font-size:22px}.cn-h{padding:24px 20px}}
+@media(max-width:379px){.cn dt{font-size:16px}.cn dd{font-size:23px}.cn dl>div{gap:6px}.cn-t button{font-size:15px}.cn-r b{font-size:15px}.cn-ju b{font-size:22px}}
+@media(max-width:430px){.cn-t i{display:none}}
 </style>
 <script id="ny-js">(function(){
 const HAT="<svg viewBox=\"0 0 64 52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C54 14 48 14 44 18 C40 24 42 32 46 40 Z\" fill=\"#d8283a\"/><path d=\"M14 30 C20 20 30 12 42 10\" stroke=\"#ff5a6a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"2\" y=\"36\" width=\"50\" height=\"12\" rx=\"6\" fill=\"#fff\"/><circle cx=\"60\" cy=\"20\" r=\"5.5\" fill=\"#fff\"/></svg>";
