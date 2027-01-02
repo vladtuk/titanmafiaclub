@@ -850,22 +850,33 @@ function ttOver(){
  return `<section class="ov"><div class="ov-l">${T.map(([n,d,c,h])=>`<a class="ov-t" href="${h}"><div><b>${n}</b><span>${d}</span></div><div class="ov-c"><b>${c}</b><span>за сезон</span></div><i class="ov-go">›</i></a>`).join("")}</div>
  <div class="ov-m"><svg class="ov-ln" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ovg" x1="0" x2="1"><stop offset="0" stop-color="#6466ff"/><stop offset="1" stop-color="#a6a8ff"/></linearGradient></defs><path d="M0,24 C40,24 30,50 60,50 M0,76 C40,76 30,50 60,50 M60,50 L120,50" fill="none" stroke="url(#ovg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="ov-pill">очки</span></div>
  <div class="ov-f"><div class="ov-k">Итоговый турнир года</div><div class="ov-h">TITAN FINALS</div><div class="ov-n">10</div><div class="ov-k">лучших игроков</div><div class="ov-p">Призовой от 300 000 ₽</div></div></section>`}
-// Ближайший TITAN CUP: блок с вкладками над общей информацией. Пропадает сам, когда в таблице появятся результаты турнира
-const CUPN={num:1,date:"06.01.2027",day:"6 января",start:"11:00",place:"ППК",addr:"Москва, Денисовский переулок, 30, строение 1",
+// Турниры TITAN CUP. На #cup плашки, у каждого турнира своя страница #cup-N. Новый турнир: добавить запись в CUPS
+const CUPB={start:"11:00",place:"ППК",addr:"Москва, Денисовский переулок, 30, строение 1",
  times:[["Сбор игроков, напитки, закуски","10:45"],["Старт игр","11:00"],["Горячая пицца","~ 17:00"],["Подведение итогов","~ 23:00"]],
- prizes:[["Общая сумма","50 000 ₽"],["1 место","23 000 ₽"],["2 место","14 000 ₽"],["3 место","10 000 ₽"],["MVP","3 000 ₽"]],
- players:["Амарена","Хола","Shade","Марфа","Кабанус","Телепат","Богема","Студент","Мираж","Градиент","Баунти","Ультра","Неон","Король Лев","Вторник","ЗагадкА","Один","Черная Вдова","Cheena","День","Bonk","Mur","Kuroedik","Борец","Чаплин"],
- judges:["Настасья Филипповна","Козерог","VENDETTA"]};
-// У каждой вкладки свой адрес: #cup-info, #cup-players, #cup-judges
-let cnT="info",cnS="";const cnHash=()=>(location.hash.match(/^#cup-(info|players|judges)$/)||[])[1];
-function cupNext(){const c=CUPN,q=D.cup.find(x=>x.num==c.num);if(q&&q.res.length)return "";cnT=cnHash()||"info";
- const roster=`<ol class="cn-r">${c.players.map((x,i)=>`<li><i>${i+1}</i><b>${esc(x)}</b></li>`).join("")}</ol>`,jud=`<ul class="cn-r cn-ju">${c.judges.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>`;
+ prizes:[["Общая сумма","50 000 ₽"],["1 место","23 000 ₽"],["2 место","14 000 ₽"],["3 место","10 000 ₽"],["MVP","3 000 ₽"]],players:[],judges:[]};
+const CUPS=[
+ {...CUPB,num:1,day:"6 января",
+  players:["Амарена","Хола","Shade","Марфа","Кабанус","Телепат","Богема","Студент","Мираж","Градиент","Баунти","Ультра","Неон","Король Лев","Вторник","ЗагадкА","Один","Черная Вдова","Cheena","День","Bonk","Mur","Kuroedik","Борец","Чаплин","Пятница","smd","Чернокнижник","Сол","007","Аргентум","KEV"],
+  judges:["Настасья Филипповна","Козерог","VENDETTA"]},
+ {...CUPB,num:2,day:"23 января"}];
+// Адреса вкладок: #cup-1-info, #cup-1-players, #cup-1-judges, #cup-1-results. Без номера (#cup-players) открывается TITAN CUP #1: эти ссылки уже разосланы
+let cnT="info",cnS="";
+const cnHash=()=>{const m=location.hash.match(/^#cup-(?:(\d+)(?:-(info|players|judges|results))?|(info|players|judges))$/);return m&&CUPS.some(c=>c.num==(m[1]||1))?{n:+(m[1]||1),k:m[2]||m[3]}:null};
+const cupRes=c=>{const q=D.cup.find(x=>x.num==c.num);return q&&q.res.length?q:null};
+const cnHead=c=>`<h2>TITAN CUP #${c.num}</h2><p class="cn-d"><span>${c.day}</span> <span>${c.start}</span></p>`;
+function cupList(){return `<div class="cl">${CUPS.map(c=>{const q=cupRes(c);return `<a class="cl-p" href="#cup-${c.num}"><div>${cnHead(c)}<p class="cl-a">${q?`Победитель ${esc(q.res[0][0])}`:c.place}</p></div>${TN_ARR}</a>`}).join("")}</div>`}
+function cupPage(a){const c=CUPS.find(x=>x.num==a.n),q=cupRes(c);
+ const soon=t=>`<p class="cn-e">${t}</p>`;
+ const roster=c.players.length?`<ol class="cn-r">${c.players.map((x,i)=>`<li><i>${i+1}</i><b>${esc(x)}</b></li>`).join("")}</ol>`:soon("Состав появится позже."),jud=c.judges.length?`<ul class="cn-r cn-ju">${c.judges.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>`:soon("Судьи появятся позже.");
  const row=([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
- const H=`<div class="cn-h"><h2>TITAN CUP #${c.num}</h2><p class="cn-d"><span>${c.day}</span> <span>${c.start}</span></p><p class="cn-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>${c.place}</b>, ${c.addr}</span></p></div>`;
+ const H=`<div class="cn-h">${cnHead(c)}<p class="cn-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>${c.place}</b>, ${c.addr}</span></p></div>`;
  const I=`<div class="cn-g"><div><h3>Как пройдёт</h3><dl>${c.times.map(row).join("")}</dl></div><div><h3>Призовой фонд</h3><dl>${c.prizes.map(row).join("")}</dl></div></div>`;
- const T=[["info","Информация",I],["players",`Состав<i>${c.players.length}</i>`,roster],["judges","Судьи",jud]];
- return `<section class="fin cn">${H}<div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section>`}
-function cnGo(k,f){cnT=k;history.replaceState(null,"","#cup-"+k);cnS=location.hash;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
+ const T=[["info","Информация",I],["players",`Состав${c.players.length?`<i>${c.players.length}</i>`:""}`,roster],["judges","Судьи",jud]];
+ if(q)T.unshift(["results","Результаты",resTable(q)]);
+ cnT=T.some(t=>t[0]==a.k)?a.k:T[0][0];
+ return `<div class="cn-w" style="scroll-margin-top:16px"><a class="tn-back cn-bk" href="#cup"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</a><section class="fin cn" data-cup="${c.num}">${H}<div class="cn-t" role="tablist" aria-label="TITAN CUP #${c.num}">${T.map(([k,l])=>`<button type="button" role="tab" id="cn-t-${k}" aria-controls="cn-${k}" aria-selected="${k==cnT}" tabindex="${k==cnT?0:-1}" data-cn="${k}">${l}</button>`).join("")}</div>${T.map(([k,,b])=>`<div role="tabpanel" id="cn-${k}" aria-labelledby="cn-t-${k}"${k==cnT?"":" hidden"}>${b}</div>`).join("")}</section></div>`}
+function vCup(){const a=cnHash();return a?cupPage(a):lgBtns(1)+cupList()}
+function cnGo(k,f){cnT=k;history.replaceState(null,"","#cup-"+document.querySelector(".cn").dataset.cup+"-"+k);cnS=location.hash;document.querySelectorAll("[data-cn]").forEach(b=>{const o=b.dataset.cn==k;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;document.getElementById("cn-"+b.dataset.cn).hidden=!o;if(o&&f)b.focus()})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cn]");if(b)cnGo(b.dataset.cn)});
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-cn]"),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;const a=[...document.querySelectorAll("[data-cn]")];cnGo(a[(a.indexOf(b)+d+a.length)%a.length].dataset.cn,1)});
 function ptsBox(t,pts,cls){const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});const pm=Math.max(...g.map(x=>x.p));
@@ -906,7 +917,7 @@ function vSeries(list,total,pts,label){
  if(label!="league"&&P.length)h+=`<h2>Результаты</h2>`+(P.length?P.map((q,i)=>`<details id="${label}-${q.num}"${i==0?" open":""}><summary>${esc(sn(q.name))}<span>${dateOf(q)?fd(dateOf(q))+" · ":""}победитель ${esc(q.res[0][0])}</span></summary>${resTable(q)}</details>`).join(""):`<p class="mute">Пока не сыграно ни одного турнира.</p>`);
 if(0)h+=`<h2>Впереди</h2><div class="chips">${F.map(q=>{const d=dateOf(q);return `<div class="chip"><b>${esc(sn(q.name))}</b><span>${d?fd(d):"дата уточняется"}</span></div>`}).join("")}</div>`;
  const g=[];pts.forEach((p,i)=>{const l=g[g.length-1];if(l&&l.p==p)l.b=i+1;else g.push({a:i+1,b:i+1,p})});
- const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="cup")h=lgBtns(1)+cupNext()+h;else if(label=="league"){h=lgBtns()+h}else h+=`<h2>Очки за места</h2>`+CH;
+ const pm=Math.max(...g.map(x=>x.p));const CH=`<div class="pts"><div class="pts-h">Очки за место</div><div class="pts-g">${g.map((x,i)=>`<div class="pts-r"><span class="pts-l">${x.a==x.b?x.a:x.a+"–"+x.b}</span><div class="pts-b"><i class="${i<3?"hi":i<10?"md":"lo"}" style="width:calc((100% - 38px)*${Math.max(.02,x.p/pm).toFixed(3)})"></i><b>${x.p}</b></div></div>`).join("")}</div></div>`;if(label=="league"){h=lgBtns()+h}else h+=`<h2>Очки за места</h2>`+CH;
  return h;
 }
 // Сыгранный турнир из расписания открывает окно с результатами
@@ -1058,7 +1069,7 @@ function vClub(){
 
 
 const V=document.getElementById("view"),H=document.getElementById("h1"),S=document.getElementById("sub"),N=document.getElementById("nav");
-const VIEWS={info:["TITAN TOUR 2027","Турнирный сезон от клуба TITAN",vRating],rating:["TITAN TOUR 2027","Турнирный сезон от клуба TITAN",vRating],league:["TITAN LEAGUE","Серийные турниры",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",()=>vSeries(D.cup,0,CUP_PTS,"cup")],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],map:["Карта побед","Где игроки TITAN брали призовые места",vMap],tourn:["Наши турниры","Турниры клуба TITAN",vTourn],cap:["Капитанский стол","Клубная серия TITAN",vCap],fsm:["ФСМ турниры TITAN","Турниры клуба в рейтинге ФСМ",vFsm],t10:["TOP-10 TITAN","Итоговый турнир года",vT10],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
+const VIEWS={info:["TITAN TOUR 2027","Турнирный сезон от клуба TITAN",vRating],rating:["TITAN TOUR 2027","Турнирный сезон от клуба TITAN",vRating],league:["TITAN LEAGUE","Серийные турниры",()=>vSeries(D.league,20,LEAGUE_PTS,"league")],cup:["TITAN CUP","Большие турниры TITAN TOUR 2027",vCup],schedule:["Расписание","Турниры TITAN TOUR 2027",vSchedule],club:["TITAN MAFIA CLUB","Клуб спортивной мафии",vClub],map:["Карта побед","Где игроки TITAN брали призовые места",vMap],tourn:["Наши турниры","Турниры клуба TITAN",vTourn],cap:["Капитанский стол","Клубная серия TITAN",vCap],fsm:["ФСМ турниры TITAN","Турниры клуба в рейтинге ФСМ",vFsm],t10:["TOP-10 TITAN","Итоговый турнир года",vT10],top10:["TOP-10 TITAN 2026","Лучшие игроки клуба по итогам 2026 года",vTop]};
 const TOP=["EZY BLACK","Стоников","Градиент","Unicef","007","Dying Devil","Просто Толя","БВ","Телепат","MSR"];
 const TN_W=[[2025,["EZY BLACK","Fade","Dying Devil"]],[2024,["EZY BLACK","Феномен","Стоников"]],[2023,["Арривидерчи","Unicef","Градиент"]]];
 const TN_CAP=[["Mars","5,8"],["Шико","5,3"],["Вторник","4,7"],["Antonio","4,4"],["Тот самый Даня","4,3"],["Дипси","4,0"],["Alana","3,1"],["Чёрная вдова","1,9"],["sukmadik","1,8"],["Tigris","1,7"]];
@@ -1133,9 +1144,9 @@ function show(){
  const sec=(v=="club"||v=="top10"||v=="map"||v=="tourn"||v=="cap"||v=="fsm"||v=="t10")?"club":"tour";const nv=(v=="cap"||v=="fsm"||v=="t10")?"tourn":v=="info"?"rating":v;
  N.firstElementChild.innerHTML=NAVS[sec].map(([k,l])=>`<a href="#${k}" class="${k==nv?"on":""}">${l}</a>`).join("");{const w=N.firstElementChild,o=w.querySelector("a.on");if(o)w.scrollLeft=Math.max(0,o.offsetLeft-(w.clientWidth-o.offsetWidth)/2)}
  document.getElementById("s-club").classList.toggle("on",sec=="club");document.body.classList.toggle("tz",sec=="tour");["cap","fsm","t10"].forEach(k=>document.body.classList.toggle("pg-"+k,v==k));document.getElementById("s-tour").classList.toggle("on",sec=="tour");
- if(!cnHash())cnS="";else if(cnS!=location.hash){const c=document.querySelector(".cn");if(c){cnS=location.hash;c.scrollIntoView()}}
+ if(!cnHash()){if(cnS&&h=="cup")scrollTo(0,0);cnS=""}else if(cnS!=location.hash){cnS=location.hash;document.querySelector(".cn-w").scrollIntoView()}
  if(h.includes("-")){const el=document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}}
- document.title=(sec=="club"?t+(v=="club"?"":" · TITAN MAFIA CLUB"):t+(v=="info"||v=="rating"?"":" · TITAN TOUR 2027"));
+ document.title=v=="cup"&&cnHash()?"TITAN CUP #"+cnHash().n+" · TITAN TOUR 2027":(sec=="club"?t+(v=="club"?"":" · TITAN MAFIA CLUB"):t+(v=="info"||v=="rating"?"":" · TITAN TOUR 2027"));
  document.getElementById("ti-b").hidden=!(v=="info"||v=="rating");tiShow(v=="info");{const w=document.getElementById("iy-w");if(!w.firstChild)w.innerHTML=IY_PL;w.hidden=v!="club"}ivShow(h=="itogi");
 }
 addEventListener("hashchange",e=>{const o=(e.oldURL||"").split("#")[1]||"",n=location.hash.slice(1);if(n=="itogi"&&(!o||o=="club"))return ivShow(true);if(o=="itogi"&&(!n||n=="club")){ivPush=false;return ivShow(false)}show()});show();
@@ -1257,6 +1268,17 @@ html body :is(a,button){touch-action:manipulation}
 </style>
 <style id="cup-next">
 .cu2{grid-template-columns:1fr!important}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cl-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 26px;border-radius:16px;color:#fff;text-decoration:none;background:radial-gradient(120% 130% at 100% 0,#8a6bff 0,#4b4dea 42%,#23247e 100%);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.cl-p:active{transform:scale(.98)}
+.cl-p:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.cl-p:hover{transform:translateY(-2px)}}
+.cl-p>svg{flex:none;width:30px;height:30px}.cl-p p{margin:0}
+html body .cl-p h2{margin:0 0 8px;color:#fff;font-size:clamp(25px,2.9vw,32px)!important}
+html body .cl-p .cn-d{font-size:clamp(22px,2.5vw,28px);letter-spacing:-.01em}
+html body .cl-p .cl-a{margin-top:10px;color:#fff;font-size:18px;font-weight:600}
+html body .cn-bk{gap:6px;margin:0 0 12px;padding:10px 18px 10px 12px;border:1px solid rgba(120,124,255,.45);border-radius:12px;background:rgba(12,14,44,.82);color:#fff;font-size:17px}
+.cn .cn-e{padding:14px 0 10px;font-size:20px;color:#dfe0ff}
 html body .cn{margin:0;scroll-margin-top:12px;--ln:rgba(150,154,255,.22);overflow:hidden}
 .cn p,.cn dl,.cn dd{margin:0}
 .cn h3{margin:0 0 10px;font:800 22px/1.25 Montserrat,"Fira Sans",sans-serif;color:#fff}
@@ -1279,8 +1301,8 @@ html body .cn h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,3.4vw,38px)!imp
 .cn dl>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln)}
 .cn dl>div:last-child{border:0}
 .cn dt{font-size:20px;line-height:1.3;color:#dfe0ff}.cn dd{font:800 26px/1.15 Montserrat,"Fira Sans",sans-serif;color:#fff;white-space:nowrap}
-@media(max-width:760px){.cn-g{grid-template-columns:minmax(0,1fr)}.cn dt{font-size:18px}.cn dd{font-size:24px}.cn dd{flex:none}.cn-r{columns:2;column-gap:20px}.cn-ju{columns:1}.cn-t{gap:0;justify-content:space-between}.cn-t button{font-size:18px}.cn-r li{gap:6px}.cn-r b{font-size:18px}.cn-h{padding:24px 20px}}
-@media(max-width:379px){.cn dt{font-size:16px}.cn dd{font-size:23px}.cn dl>div{gap:6px}}
+@media(max-width:760px){.cn-g{grid-template-columns:minmax(0,1fr)}.cn dt{font-size:18px}.cn dd{font-size:24px}.cn dd{flex:none}.cn-r{columns:2;column-gap:20px}.cn-ju{columns:1}.cl{grid-template-columns:minmax(0,1fr)}.cl-p{padding:22px 20px}.cn-t{gap:22px;justify-content:space-between;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.cn-t button{font-size:18px;flex:none}.cn-r{column-gap:10px!important}.cn-r li{gap:4px}.cn-r i{width:21px}.cn-r b{font-size:17px}.cn-ju b{font-size:22px}.cn-h{padding:24px 20px}}
+@media(max-width:379px){.cn dt{font-size:16px}.cn dd{font-size:23px}.cn dl>div{gap:6px}.cn-t{gap:12px}.cn-r b{font-size:15px}.cn-ju b{font-size:22px}}
 </style>
 <script id="ny-js">(function(){
 const HAT="<svg viewBox=\"0 0 64 52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C54 14 48 14 44 18 C40 24 42 32 46 40 Z\" fill=\"#d8283a\"/><path d=\"M14 30 C20 20 30 12 42 10\" stroke=\"#ff5a6a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"2\" y=\"36\" width=\"50\" height=\"12\" rx=\"6\" fill=\"#fff\"/><circle cx=\"60\" cy=\"20\" r=\"5.5\" fill=\"#fff\"/></svg>";
